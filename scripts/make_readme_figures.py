@@ -110,7 +110,7 @@ for i, xy in enumerate(points, 1):
     dot(right, xy, rf"$s_{i}$")
 right.text(.5, .45, r"$Z=\mathrm{Tr}(M^4)$",
            ha="center", va="center", fontsize=10)
-export_svg(fig, "transfer-matrix", 860)
+export_svg(fig, "scienceplots-transfer-matrix", 860)
 
 # Correlations in the thermodynamic limit of the zero-field, ferromagnetic
 # Ising model; r is in integer lattice spacings.
@@ -129,4 +129,4 @@ ax.set_ylim(-.025, 1.045)
 ax.set_xticks(np.arange(0, 11, 2))
 ax.set_yticks(np.linspace(0, 1, 6))
 ax.legend(loc="center right", bbox_to_anchor=(.99, .53), handlelength=2.3)
-export_svg(fig, "ising-correlations", 620)
+export_svg(fig, "scienceplots-ising-correlations", 620)

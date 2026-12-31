@@ -14,7 +14,7 @@ For a homogeneous nearest-neighbour chain, the local Boltzmann weights are
 
 $$M_{ab}=\exp[-\beta E_{\mathrm{bond}}(a,b)], \qquad \beta=(k_BT)^{-1}.$$
 
-![Transfer-matrix multiplication and periodic closure](assets/transfer-matrix.svg)
+![Transfer-matrix multiplication and periodic closure](assets/scienceplots-transfer-matrix.svg)
 
 | Quantity | Transfer-matrix expression |
 | --- | --- |
@@ -27,7 +27,7 @@ Here $\lambda_0$ is the dominant eigenvalue and $\lambda_*$ is the subleading ei
 
 For the zero-field ferromagnetic Ising chain, $G(r)=(\tanh K)^r$ with $K=\beta J$. Correlations persist over longer distances at lower temperatures, without a finite-temperature phase transition.
 
-![Ising spin correlations as a function of separation for three temperatures](assets/ising-correlations.svg)
+![Ising spin correlations as a function of separation for three temperatures](assets/scienceplots-ising-correlations.svg)
 
 The [transfer-matrix notes](transfer-matrix.tex) develop these results for open and periodic boundaries, pinned spins, nonuniform and longer-range interactions, and continuous states. The problem sheets also cover canonical and grand canonical ensembles, the Blume–Capel and XY models, phase transitions, and critical scaling.
 
