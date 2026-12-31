@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Transfer matrices: local weights and periodic closure</title>
+  <desc id="desc">Multiplying two bond weights and summing the middle spin gives a matrix product. Closing a periodic ring gives the trace of the full product.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#17468a"/></marker>
+  </defs>
+  <rect width="960" height="300" rx="14" fill="#f8fafc"/>
+  <rect x="14" y="14" width="454" height="272" rx="9" fill="#ffffff" stroke="#d4dde9"/>
+  <rect x="492" y="14" width="454" height="272" rx="9" fill="#ffffff" stroke="#d4dde9"/>
+  <g font-family="system-ui, sans-serif" fill="#172d43">
+    <text x="32" y="43" font-size="13" fill="#17468a" font-weight="700" letter-spacing="1.2">01 · COMPOSE LOCAL WEIGHTS</text>
+    <text x="510" y="43" font-size="13" fill="#17468a" font-weight="700" letter-spacing="1.2">02 · CONTRACT THE BOUNDARY</text>
+    <text x="32" y="72" font-size="18" font-weight="600">Sum over the shared spin</text>
+    <text x="510" y="72" font-size="18" font-weight="600">Identify the first and last sites</text>
+  </g>
+  <g stroke="#17468a" stroke-width="2.4" fill="none" marker-end="url(#arrow)">
+    <path d="M89 161L218 124"/>
+    <path d="M89 176L218 213"/>
+    <path d="M264 124L393 161"/>
+    <path d="M264 213L393 176"/>
+    <path d="M694 111L779 155"/>
+    <path d="M779 185L694 229"/>
+    <path d="M658 229L573 185"/>
+    <path d="M573 155L658 111"/>
+  </g>
+  <g fill="#e7eff9" stroke="#17468a" stroke-width="1.7">
+    <circle cx="65" cy="169" r="21"/><circle cx="241" cy="117" r="21"/><circle cx="241" cy="221" r="21"/><circle cx="417" cy="169" r="21"/>
+    <circle cx="676" cy="101" r="20"/><circle cx="798" cy="170" r="20"/><circle cx="676" cy="239" r="20"/><circle cx="554" cy="170" r="20"/>
+  </g>
+  <g font-family="Georgia, serif" fill="#172d43" font-size="18" text-anchor="middle" dominant-baseline="middle">
+    <text x="65" y="169">a</text><text x="241" y="117">+</text><text x="241" y="221">−</text><text x="417" y="169">c</text>
+    <text x="676" y="101">s₁</text><text x="798" y="170">s₂</text><text x="676" y="239">s₃</text><text x="554" y="170">s₄</text>
+  </g>
+  <g font-family="Georgia, serif" fill="#17468a" font-size="15" text-anchor="middle">
+    <text x="143" y="128">M(a,+)</text><text x="339" y="128">M(+,c)</text><text x="143" y="221">M(a,−)</text><text x="339" y="221">M(−,c)</text>
+    <text x="752" y="113">M₁₂</text><text x="757" y="233">M₂₃</text><text x="598" y="233">M₃₄</text><text x="598" y="113">M₄₁</text>
+  </g>
+  <g font-family="Georgia, serif" fill="#172d43" font-size="17" text-anchor="middle">
+    <text x="241" y="267">M²(a,c) = Σ<tspan baseline-shift="sub" font-size="12">b</tspan> M(a,b) M(b,c)</text>
+    <text x="676" y="163" font-size="20">Z = Tr(M⁴)</text>
+    <text x="676" y="187" font-family="system-ui, sans-serif" font-size="12" fill="#53677b">Four sites, four bonds</text>
+  </g>
+</svg>

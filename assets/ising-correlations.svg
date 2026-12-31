@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="324" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
+  <title id="title">Zero-field Ising chain correlation function</title>
+  <desc id="desc">Spin correlations decay with integer separation r in the thermodynamic limit. At greater beta J the correlation decays more slowly.</desc>
+  <rect width="960" height="324" rx="12" fill="#f8fafc"/>
+  <rect x="14" y="14" width="932" height="296" rx="9" fill="#ffffff" stroke="#d4dde9"/>
+  <g font-family="system-ui, sans-serif" fill="#172d43"><text x="34" y="43" font-size="18" font-weight="600">Spin correlations in the thermodynamic limit</text><text x="34" y="62" font-size="12" fill="#53677b">Zero field · Ferromagnetic Ising chain · K = βJ</text></g>
+  <g font-family="system-ui, sans-serif" fill="#53677b" font-size="12">
+    <path d="M72 260H622" stroke="#e4eaf0"/><text x="62" y="264" text-anchor="end">0.00</text>
+<path d="M72 214H622" stroke="#e4eaf0"/><text x="62" y="218" text-anchor="end">0.25</text>
+<path d="M72 168H622" stroke="#e4eaf0"/><text x="62" y="172" text-anchor="end">0.50</text>
+<path d="M72 122H622" stroke="#e4eaf0"/><text x="62" y="126" text-anchor="end">0.75</text>
+<path d="M72 76H622" stroke="#e4eaf0"/><text x="62" y="80" text-anchor="end">1.00</text>
+    <path d="M72 260V265" stroke="#53677b"/><text x="72" y="280" text-anchor="middle">0</text>
+<path d="M182 260V265" stroke="#53677b"/><text x="182" y="280" text-anchor="middle">2</text>
+<path d="M292 260V265" stroke="#53677b"/><text x="292" y="280" text-anchor="middle">4</text>
+<path d="M402 260V265" stroke="#53677b"/><text x="402" y="280" text-anchor="middle">6</text>
+<path d="M512 260V265" stroke="#53677b"/><text x="512" y="280" text-anchor="middle">8</text>
+<path d="M622 260V265" stroke="#53677b"/><text x="622" y="280" text-anchor="middle">10</text>
+    <path d="M72 76V260H622" fill="none" stroke="#76899d" stroke-width="1.2"/>
+    <text x="347" y="298" text-anchor="middle" fill="#172d43" font-size="13">Separation r (lattice spacings)</text>
+    <text x="26" y="168" transform="rotate(-90 26 168)" text-anchor="middle" fill="#172d43" font-size="13">G(r)</text>
+  </g>
+  <g stroke="#a45026" fill="none" stroke-width="2.6" stroke-dasharray="3 5"><polyline points="72,76.00 127,174.97 182,220.71 237,241.84 292,251.61 347,256.12 402,258.21 457,259.17 512,259.62 567,259.82 622,259.92"/></g><circle cx="72" cy="76.00" r="3.2" fill="#a45026"/><circle cx="127" cy="174.97" r="3.2" fill="#a45026"/><circle cx="182" cy="220.71" r="3.2" fill="#a45026"/><circle cx="237" cy="241.84" r="3.2" fill="#a45026"/><circle cx="292" cy="251.61" r="3.2" fill="#a45026"/><circle cx="347" cy="256.12" r="3.2" fill="#a45026"/><circle cx="402" cy="258.21" r="3.2" fill="#a45026"/><circle cx="457" cy="259.17" r="3.2" fill="#a45026"/><circle cx="512" cy="259.62" r="3.2" fill="#a45026"/><circle cx="567" cy="259.82" r="3.2" fill="#a45026"/><circle cx="622" cy="259.92" r="3.2" fill="#a45026"/>
+<g stroke="#167960" fill="none" stroke-width="2.6" stroke-dasharray="8 4"><polyline points="72,76.00 127,119.87 182,153.28 237,178.72 292,198.10 347,212.85 402,224.09 457,232.65 512,239.17 567,244.14 622,247.92"/></g><circle cx="72" cy="76.00" r="3.2" fill="#167960"/><circle cx="127" cy="119.87" r="3.2" fill="#167960"/><circle cx="182" cy="153.28" r="3.2" fill="#167960"/><circle cx="237" cy="178.72" r="3.2" fill="#167960"/><circle cx="292" cy="198.10" r="3.2" fill="#167960"/><circle cx="347" cy="212.85" r="3.2" fill="#167960"/><circle cx="402" cy="224.09" r="3.2" fill="#167960"/><circle cx="457" cy="232.65" r="3.2" fill="#167960"/><circle cx="512" cy="239.17" r="3.2" fill="#167960"/><circle cx="567" cy="244.14" r="3.2" fill="#167960"/><circle cx="622" cy="247.92" r="3.2" fill="#167960"/>
+<g stroke="#17468a" fill="none" stroke-width="2.6"><polyline points="72,76.00 127,82.62 182,89.00 237,95.15 292,101.08 347,106.80 402,112.31 457,117.62 512,122.74 567,127.68 622,132.44"/></g><circle cx="72" cy="76.00" r="3.2" fill="#17468a"/><circle cx="127" cy="82.62" r="3.2" fill="#17468a"/><circle cx="182" cy="89.00" r="3.2" fill="#17468a"/><circle cx="237" cy="95.15" r="3.2" fill="#17468a"/><circle cx="292" cy="101.08" r="3.2" fill="#17468a"/><circle cx="347" cy="106.80" r="3.2" fill="#17468a"/><circle cx="402" cy="112.31" r="3.2" fill="#17468a"/><circle cx="457" cy="117.62" r="3.2" fill="#17468a"/><circle cx="512" cy="122.74" r="3.2" fill="#17468a"/><circle cx="567" cy="127.68" r="3.2" fill="#17468a"/><circle cx="622" cy="132.44" r="3.2" fill="#17468a"/>
+  <g font-family="system-ui, sans-serif" fill="#172d43">
+    <text x="660" y="91" font-size="15" font-weight="600">G(r) = (tanh K)ʳ</text>
+    <path d="M660 119H701" stroke-width="2.6" stroke="#17468a"/><circle cx="680" cy="119" r="3" fill="#17468a"/><text x="711" y="123" font-size="13">K = 2.0 · ξ ≈ 27.30</text>
+<path d="M660 150H701" stroke-width="2.6" stroke="#167960" stroke-dasharray="8 4"/><circle cx="680" cy="150" r="3" fill="#167960"/><text x="711" y="154" font-size="13">K = 1.0 · ξ ≈ 3.67</text>
+<path d="M660 181H701" stroke-width="2.6" stroke="#a45026" stroke-dasharray="3 5"/><circle cx="680" cy="181" r="3" fill="#a45026"/><text x="711" y="185" font-size="13">K = 0.5 · ξ ≈ 1.30</text>
+    <path d="M660 219H917" stroke="#d4dde9"/>
+    <text x="660" y="241" font-size="13" fill="#53677b">Lower temperature (larger K)</text>
+    <text x="660" y="259" font-size="13" fill="#53677b">allows correlations to persist over</text>
+    <text x="660" y="277" font-size="13" fill="#53677b">more lattice sites.</text>
+  </g>
+</svg>
