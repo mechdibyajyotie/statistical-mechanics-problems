@@ -2,7 +2,7 @@
 
 **25 worked problems · Transfer-matrix formalism · Illustrated derivations**
 
-A study companion for the Statistical Mechanics course at IISER Kolkata. The solutions are prepared by **Dibyajyoti Mech**, for the course taught by **Dr. Pradeep Kumar Mohanty**.
+A study companion for the Statistical Mechanics course at IISER Kolkata. The solutions are prepared by **Dibyajyoti Mech**, for the course taught by **Prof. Pradeep Kumar Mohanty**.
 
 **[Read the complete problem sheets and solutions (PDF)](main.pdf)** · [Transfer-matrix notes (LaTeX)](transfer-matrix.tex) · [Individual solution files](Solutions/)
 
