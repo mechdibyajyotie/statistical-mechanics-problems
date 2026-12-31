@@ -1,0 +1,73 @@
+\question{20}{Connected correlations and transfer-matrix modes}
+For a periodic chain with $Z=\Tr(M^L)$ and leading eigenvalues
+$\lambda_{\max}>\lambda_1>\lambda_2>\cdots$, find the large-distance
+behaviour of the connected correlation
+$G(r)=\langle A_i A_{i+r}\rangle-\langle A_i\rangle\langle A_{i+r}\rangle$
+of a local observable with insertion matrix $\widehat A$. Determine
+when $\xi^{-1}=\ln(\lambda_{\max}/\lambda_1)$.
+
+\solution
+We can follow the correlation one eigenmode at a time if $M$ is
+diagonalizable. Take $\lambda_0=\lambda_{\max}>0$ to be the only
+eigenvalue of largest modulus. Let $|R_n\rangle$ and $\langle L_n|$
+be biorthonormal right and left eigenvectors. Translation invariance gives
+\begin{align*}
+ \langle A_i\rangle&=\frac{\Tr(\widehat A M^L)}{\Tr(M^L)},\\
+ \langle A_i A_{i+r}\rangle
+ &=\frac{\Tr(\widehat A M^r\widehat A M^{L-r})}{\Tr(M^L)} .
+\end{align*}
+Write $M^s=\sum_n\lambda_n^s|R_n\rangle\langle L_n|$ with
+$\langle L_n|R_j\rangle=\delta_{nj}$. At fixed $r$ and $L\to\infty$,
+$M^{L-r}/\lambda_0^{L-r}$ tends to $|R_0\rangle\langle L_0|$ and
+$\Tr(M^L)/\lambda_0^L\to1$. Factor $\lambda_0^r$ out of the short
+segment and $\lambda_0^{L-r}$ out of the long one in the two-point
+function. Their product cancels the leading denominator. With
+$\Tr(X|R_0\rangle\langle L_0|)=\langle L_0|X|R_0\rangle$, the
+one- and two-point functions become
+\begin{align*}
+ \langle A_i\rangle&\longrightarrow\langle L_0|\widehat A|R_0\rangle,\\
+ \langle A_i A_{i+r}\rangle
+ &\longrightarrow \langle L_0|\widehat A(M/\lambda_0)^r
+                           \widehat A|R_0\rangle.
+\end{align*}
+Expanding the remaining power gives a term for each mode.
+\keyargument{The $n=0$ term is exactly the disconnected product,}
+so subtraction leaves
+\[
+ G(r)=\sum_{n\ne0}c_n\left(\frac{\lambda_n}{\lambda_0}\right)^r,
+ \qquad c_n=\langle L_0|\widehat A|R_n\rangle
+              \langle L_n|\widehat A|R_0\rangle .
+\]
+For a unique largest subleading modulus $\lambda_1>0$ with $c_1\ne0$,
+factoring out $(\lambda_1/\lambda_0)^r$ leaves $c_1$ plus terms
+decaying with $r$. Since $(\lambda_1/\lambda_0)^r=
+\exp[-r\ln(\lambda_0/\lambda_1)]$, one has $G(r)\sim c_1e^{-r/\xi}$
+with $\xi^{-1}=\ln(\lambda_0/\lambda_1)$ in inverse lattice spacings.
+\caveat{If $c_1=0$, the dominant surviving modulus sets the exponential
+envelope.} A constant observable, for instance, has $G(r)=0$.
+Negative or complex surviving eigenvalues can give oscillations.
+
+For example, in the unpinned zero-field Ising chain of \questionref{1},
+the spin insertion $\operatorname{diag}(1,-1)$ takes the symmetric
+eigenvector to the antisymmetric one. Its nonzero overlap has $c_1=1$,
+so $G(r)=t^r$ with $t=\tanh(\beta J)$. A negative $J$ gives alternating
+signs while the envelope still decays as $|t|^r$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{axis}[report plot,width=.66\linewidth,xlabel={Separation $r$},
+  ylabel={$G(r)$},xmin=-.3,xmax=10.3,ymin=-.72,ymax=1.28,
+  xtick={0,2,4,6,8,10},ytick={-.5,0,.5,1},samples at={0,...,10},
+  legend pos=north east,legend style={draw=none,fill=none,font=\footnotesize}]
+  \addplot[gray,thin,no marks,forget plot,domain=0:10] {0};
+  \addplot[thick,mark=*] {.85^x};
+  \addlegendentry{$t=0.85$}
+  \addplot[thick,dashed,mark=square*] {.6^x};
+  \addlegendentry{$t=0.60$}
+  \addplot[thin,densely dotted,mark=o] {cos(180*x)*.6^x};
+  \addlegendentry{$t=-0.60$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The $t=0.60$ and $t=-0.60$ cases have the same
+correlation length. The negative case alternates in sign between sites.}
+\end{modelgraphic}

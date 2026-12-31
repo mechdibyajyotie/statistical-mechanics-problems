@@ -1,0 +1,124 @@
+\question{7}{An Ising ring with one pinned spin}
+An even periodic chain of $L$ Ising spins has
+$H=-J\sum_i s_i s_{i+1}$, with $J>0$. The spin at $i_0=L/2$ is pinned
+to $+1$. Let $m_i=\langle s_i\rangle$.
+\begin{enumerate}
+  \item Find the partition function.
+  \item Show $m_{i_0+k}=m_{i_0-k}$ for $0\le k<L/2$.
+  \item Find $m_{i_0+k}$.
+\end{enumerate}
+
+\solution
+Use the matrix of \questionref{1} with $\beta$ replaced by $K=\beta J$.
+Write $\lambda_+=2\cosh K$, $\lambda_-=2\sinh K$, and
+$t=\lambda_-/\lambda_+=\tanh K$. Taking the $n$th power multiplies
+the symmetric and antisymmetric eigenvectors by $\lambda_+^n$ and
+$\lambda_-^n$. The corresponding projectors give
+\[
+ T^n=\frac{\lambda_+^n}{2}
+       \begin{pmatrix}1&1\\1&1\end{pmatrix}
+     +\frac{\lambda_-^n}{2}
+       \begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+In particular,
+\[
+ (T^n)_{++}=\tfrac12(\lambda_+^n+\lambda_-^n),\qquad
+ (T^n)_{+-}=\tfrac12(\lambda_+^n-\lambda_-^n).
+\]
+\textbf{(a) Pinned partition function.}
+Relabel the pinned site as $0$, so the spin in the last factor closes
+the ring back at $s_0=+1$. Summing both values of the other $L-1$ spins
+gives
+\[
+ Z_{\rm pin}=\sum_{s_1,\ldots,s_{L-1}=\pm1}
+  T_{+,s_1}T_{s_1,s_2}\cdots T_{s_{L-1},+}
+  =(T^L)_{++}=\frac{\lambda_+^L+\lambda_-^L}{2}.
+\]
+
+\textbf{(b) Reflection.}
+On the original numbering, reflection sends the site $i$ to
+$2i_0-i$ modulo $L$. Each bond maps to a bond with its endpoints
+reversed, and the product $s_i s_{i+1}$ is unchanged by reversing
+their order. \keyargument{Reflection is therefore a weight-preserving
+bijection of the pinned configurations that exchanges $i_0+k$ and
+$i_0-k$.} Applying it to the sum for $m_{i_0+k}$ gives $m_{i_0-k}$.
+
+\textbf{(c) Magnetization.}
+The two paths from the pin to a spin $s$ at distance $k$ carry weights
+$(T^k)_{+s}$ and $(T^{L-k})_{s+}$. Holding the midpoint spin fixed
+separates the sums over the interiors of the two paths. Its probability
+is therefore
+\[
+ P(s_{i_0+k}=s\mid s_{i_0}=+1)
+ =\frac{(T^k)_{+s}(T^{L-k})_{s+}}{Z_{\rm pin}} .
+\]
+The probabilities sum to one by the matrix-product rule. The mean spin
+is their difference. The difference of the two unnormalised weights is
+\begin{align*}
+ &(T^k)_{++}(T^{L-k})_{++}-(T^k)_{+-}(T^{L-k})_{-+}\\
+ &\qquad=\frac{\lambda_+^L}{4}
+   \bigl[(1+t^k)(1+t^{L-k})-(1-t^k)(1-t^{L-k})\bigr]\\
+ &\qquad=\frac{\lambda_+^L}{2}(t^k+t^{L-k}).
+\end{align*}
+Dividing by the pinned partition function gives
+\[
+ m_{i_0+k}=\frac{t^k+t^{L-k}}{1+t^L}.
+\]
+The result equals one at the pinned site. At fixed $k$ and $T>0$ it
+tends to $t^k$ as $L\to\infty$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \draw[model bond,argumentblue] (90:1.35) arc (90:-27:1.35);
+ \draw[model bond,dashed] (-27:1.35) arc (-27:-270:1.35);
+ \foreach \angle in {55,18,-60,-100,-140,-175,150,120}
+   \node[model site] at (\angle:1.35) {};
+ \node[model pin] at (90:1.35) {$+$};
+ \node[above=10pt] at (90:1.35) {Pinned site $i_0$};
+ \node[model filled] at (-27:1.35) {};
+ \node[below right=1pt] at (-27:1.35) {Site $i_0+k$};
+ \node[argumentblue,anchor=west] at (1.37,.52) {$k$ bonds};
+ \node[anchor=east] at (-1.4,-.25) {$L-k$ bonds};
+\end{tikzpicture}
+\captionof{figure}{The pin and observation site divide the periodic
+chain into the two paths whose weights are multiplied.}
+\label{fig:pinned-ring}
+\end{modelgraphic}
+
+\question{23}{Magnetization on the pinned ring}
+For the periodic ferromagnetic chain in \questionref{7} with $s_{L/2}=+1$,
+show $m_{L/2+k}=m_{L/2-k}$ and find $m_{L/2+k}$.
+
+\solution
+The geometry is the same as in Figure~\ref{fig:pinned-ring}.
+We can find the pinned magnetization from the unpinned ring by
+conditioning on $s_{i_0}=+1$, where $i_0=L/2$. In the unpinned
+zero-field average $\langle\cdot\rangle_0$, global spin reversal
+gives $\langle s_j\rangle_0=0$ and $P_0(s_{i_0}=+1)=1/2$.
+The indicator of that event is $(1+s_{i_0})/2$. Thus
+\begin{align*}
+ m_j
+ &=\frac{\langle s_j(1+s_{i_0})/2\rangle_0}{1/2}
+   =\langle s_j\rangle_0+\langle s_j s_{i_0}\rangle_0
+   =\langle s_j s_{i_0}\rangle_0 .
+\end{align*}
+For $j=i_0+k$, insert $S=\operatorname{diag}(1,-1)$ at the two
+sites in the trace for $T_{ss'}=e^{\beta Jss'}$. The insertion
+exchanges the symmetric and antisymmetric eigenvectors, whose
+eigenvalues are $\lambda_+=2\cosh(\beta J)$ and
+$\lambda_-=2\sinh(\beta J)$. Consequently
+$ST^kS$ acts on these eigenvectors with eigenvalues $\lambda_-^k$
+and $\lambda_+^k$, respectively. Multiplying by $T^{L-k}$ and
+taking the trace gives
+\[
+ m_{i_0+k}
+ =\frac{\Tr(ST^kST^{L-k})}{\Tr(T^L)}
+ =\frac{\lambda_-^k\lambda_+^{L-k}+\lambda_+^k\lambda_-^{L-k}}
+        {\lambda_+^L+\lambda_-^L}
+ =\frac{t^k+t^{L-k}}{1+t^L},\qquad t=\tanh(\beta J).
+\]
+\keyargument{Reflection interchanges the arcs of lengths $k$ and $L-k$.}
+In particular, $i_0-k=i_0+(L-k)$ modulo $L$, so
+\[
+ m_{i_0-k}=\frac{t^{L-k}+t^k}{1+t^L}=m_{i_0+k}.
+\]

@@ -1,0 +1,68 @@
+\question{22}{A molecular zipper}
+A zipper modelling a double strand has $N$ links and opens only from one end.
+Each open link costs $\epsilon>0$ and each closed link costs zero.
+With $x=e^{-\beta\epsilon}$, find the canonical partition function, the
+mean number of open links, and its leading dependence on $N$ in the low-
+and high-temperature limits.
+
+\solution
+\keyargument{There is one configuration for each $n=0,\ldots,N$, with energy $n\epsilon$.}
+The canonical weight of $n$ is $P(n)=x^n/Z_N$. Multiplying the
+geometric sum by $1-x$ leaves $1-x^{N+1}$, and applying
+$x\,d/dx$ multiplies each weight $x^n$ by $n$. Thus
+\begin{align*}
+ Z_N(x)&=\sum_{n=0}^N x^n=\frac{1-x^{N+1}}{1-x},\\
+ \langle n\rangle&=\frac{\sum_{n=0}^N n x^n}{Z_N}
+    =x\frac{d\ln Z_N}{dx}
+    =\frac{x}{1-x}-\frac{(N+1)x^{N+1}}{1-x^{N+1}}.
+\end{align*}
+At fixed $N\ge1$ and $T\to0$, the numerator starts at $x$ while the
+denominator starts at $1$, so $\langle n\rangle=x+O(x^2)$ independently
+of $N$ at leading order. For high temperature write $y=\beta\epsilon$.
+Differentiating $P_y(n)=e^{-yn}/Z_N$ gives
+$dP_y(n)/dy=-(n-\langle n\rangle_y)P_y(n)$.
+Multiplying by $n$ and summing gives
+$d\langle n\rangle_y/dy=-\langle n^2\rangle_y+\langle n\rangle_y^2$.
+At $y=0$ the distribution is uniform, with
+\[
+ \langle n\rangle_0=\frac{N}{2},\qquad
+ \Var_0(n)=\frac{N(2N+1)}{6}-\frac{N^2}{4}=\frac{N(N+2)}{12}.
+\]
+The change $n\mapsto N-n$ takes $y$ to $-y$, so
+$\langle n\rangle-N/2$ is odd in $y$. The expansion is
+\[
+ \langle n\rangle=\frac N2-\beta\epsilon\frac{N(N+2)}{12}
+                  +O((\beta\epsilon)^3)
+ \qquad (N\text{ fixed}).
+\]
+The uniform regime requires $\beta\epsilon N\ll1$. If $N\to\infty$
+at fixed $T>0$ instead, the factor $Nx^N$ vanishes and the mean tends to
+$x/(1-x)$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center)]
+ \draw[model bond] (0,.81) -- (1.65,.29) -- (4.7,.29);
+ \draw[model bond] (0,-.81) -- (1.65,-.29) -- (4.7,-.29);
+ \foreach \position in {1.85,2.38,2.91,3.44,3.97,4.5}
+   \draw[model bond] (\position,-.29) -- (\position,.29);
+ \draw[<->,argumentblue] (.02,1) -- node[above] {Open segment} (1.65,1);
+ \draw[<->] (1.85,.67) -- node[above] {Closed links} (4.5,.67);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+ \begin{axis}[report plot,xlabel={$x=e^{-\beta\epsilon}$},
+  ylabel={$\langle n\rangle/N$},xmin=0,xmax=1.03,ymin=0,ymax=.55,
+  domain=0:1,xtick={0,.5,1},ytick={0,.25,.5},
+  legend pos=north west,legend style={draw=none,font=\footnotesize}]
+  \addplot[black,thick]
+   {(x+2*x^2+3*x^3+4*x^4)/(4*(1+x+x^2+x^3+x^4))};
+  \addlegendentry{$N=4$}
+  \addplot[black,thick,dashed]
+   {(x+2*x^2+3*x^3+4*x^4+5*x^5+6*x^6+7*x^7+8*x^8)
+       /(8*(1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8))};
+  \addlegendentry{$N=8$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The open links form one segment. Both chains approach
+the same open fraction of $1/2$ as temperature increases and $x$ tends to one.}
+\end{modelgraphic}

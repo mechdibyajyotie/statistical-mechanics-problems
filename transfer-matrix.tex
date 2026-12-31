@@ -1,0 +1,526 @@
+\section*{Transfer-matrix formalism}
+\addcontentsline{toc}{section}{Transfer-matrix formalism}
+\label{sec:transfer-matrix}
+
+A transfer matrix starts with the Boltzmann weights for two neighbouring
+sites. The row selects the state at the left end of the bond and the
+column selects the state at the right end.
+\keyargument{Multiplying the matrices for two adjacent bonds sums over
+the state of the site they share.} The boundary condition determines
+which entries of the resulting product to keep.
+
+\subsection*{Local Boltzmann weights and matrix multiplication}
+\addcontentsline{toc}{subsection}{Local weights and matrix multiplication}
+
+Take a homogeneous nearest-neighbour chain with $L$ sites and a finite
+set $\mathcal S$ of $q$ possible states per site. The interaction energy
+of a bond is $\varepsilon(a,b)$, and $v(a)$ is the energy of a single
+site. On a ring, $s_{L+1}=s_1$. The Hamiltonian and its canonical
+partition function are
+\begin{align*}
+ H&=\sum_{i=1}^{L}\bigl[\varepsilon(s_i,s_{i+1})+v(s_i)\bigr],\\
+ Z&=\sum_{s_1,\ldots,s_L\in\mathcal S}e^{-\beta H(s_1,\ldots,s_L)} .
+\end{align*}
+Allocate half of each on-site energy to each bond touching that site.
+The equality $\sum_i v(s_{i+1})=\sum_i v(s_i)$ on the ring makes
+this an exact rearrangement. A bond carries energy
+$E_{\rm bond}(a,b)=\varepsilon(a,b)+[v(a)+v(b)]/2$. Therefore
+\[
+ M_{ab}=e^{-\beta E_{\rm bond}(a,b)},\qquad
+ e^{-\beta H(s_1,\ldots,s_L)}=\prod_{i=1}^L M_{s_i s_{i+1}} .
+\]
+The matrix has $q$ rows and columns, even though the ring has $q^L$
+configurations. Its entries are statistical weights so an individual
+row generally has a sum different from one.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  state/.style={circle,draw=argumentblue,fill=argumentblue!8,minimum size=18pt,inner sep=2pt}]
+ \node[state] (leftsite) at (0,0) {$s_{i-1}$};
+ \node[state] (site) at (3.5,0) {$s_i$};
+ \node[state] (rightsite) at (7,0) {$s_{i+1}$};
+ \draw[model bond] (leftsite) -- node[below=3pt] {Bond $i-1$} (site)
+    -- node[below=3pt] {Bond $i$} (rightsite);
+ \node[above=15pt,argumentblue] (onsite) at (site.north) {$v(s_i)$};
+ \draw[->,argumentblue,thick] (onsite.west)
+   to[out=180,in=90] node[pos=.56,above left,inner sep=1pt] {$v(s_i)/2$} (1.75,.05);
+ \draw[->,argumentblue,thick] (onsite.east)
+   to[out=0,in=90] node[pos=.56,above right,inner sep=1pt] {$v(s_i)/2$} (5.25,.05);
+\end{tikzpicture}
+\captionof{figure}{The on-site energy of the middle site is counted
+once when its two adjacent bond energies are added.}
+\end{modelgraphic}
+
+With the two outer states $a,c$ fixed, the two bond weights for
+a chosen middle state $b$ multiply. Summing over $b$ gives
+$(M^2)_{ac}=\sum_b M_{ab}M_{bc}$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  state/.style={circle,draw=argumentblue,fill=argumentblue!8,minimum size=18pt}]
+ \node[state] (a) at (0,0) {$a$};
+ \node[state] (plus) at (3.25,.85) {$+$};
+ \node[state] (minus) at (3.25,-.85) {$-$};
+ \node[state] (c) at (6.5,0) {$c$};
+ \draw[->,thick,argumentblue] (a) -- node[above=2pt] {$M_{a,+}$} (plus);
+ \draw[->,thick,argumentblue] (plus) -- node[above=2pt] {$M_{+,c}$} (c);
+ \draw[->,thick] (a) -- node[below=2pt] {$M_{a,-}$} (minus);
+ \draw[->,thick] (minus) -- node[below=2pt] {$M_{-,c}$} (c);
+ \node[left=6pt] at (a.west) {Fixed left state};
+ \node[right=6pt] at (c.east) {Fixed right state};
+\end{tikzpicture}
+\captionof{figure}{For a two-state middle site, multiply the weights
+along each path and add the two products. This gives the matrix entry $(M^2)_{ac}$.}
+\end{modelgraphic}
+
+\clearpage
+\subsection*{Open, periodic, and pinned boundaries}
+\addcontentsline{toc}{subsection}{Open, periodic, and pinned boundaries}
+
+Let $W_r(a,b)$ be the weight of an $r$-bond segment with fixed
+endpoints $a,b$, summed over its interior sites. Starting from
+$W_0(a,b)=\delta_{ab}$, adding one bond gives the recurrence
+\[
+ W_{r+1}(a,c)=\sum_{b\in\mathcal S} W_r(a,b)M_{bc},
+ \qquad W_r(a,b)=(M^r)_{ab}.
+\]
+For a ring, fix the starting state $s_1=a$ while summing all the
+other site states. The last bond ends at that same $a$, so this restricted
+sum is $W_L(a,a)$. Summing the allowed starting states gives
+\[
+ Z_{\mathrm{ring}}
+ =\sum_{s_1,\ldots,s_L}M_{s_1s_2}\cdots M_{s_Ls_1}
+ =\sum_{s_1}(M^L)_{s_1s_1}=\Tr(M^L).
+\]
+The ring has $L$ bonds because the closing bond is present. If $s_1$
+is pinned to $a$, retain only $(M^L)_{aa}$. If a second site $r$ bonds
+away is pinned to $b$, the two arcs give
+\[
+ Z_{\mathrm{ring}}^{(a,b)}=(M^r)_{ab}(M^{L-r})_{ba}.
+\]
+Summing over $b$ recovers the one-pin result. This is the contraction
+used in the pinned-spin questions.
+
+An open chain has $L-1$ bonds. Using the same matrix on each bond,
+the endpoint energies appear only once at half weight. The full open
+Hamiltonian is therefore
+\[
+ H_{\rm open}=\sum_{i=1}^{L-1}E_{\rm bond}(s_i,s_{i+1})
+             +\tfrac12 v(s_1)+\tfrac12 v(s_L).
+\]
+Write $w_a=e^{-\beta v(a)/2}$ for the missing half-weight. Fixing the
+endpoints to $a,b$ gives $w_a(M^{L-1})_{ab}w_b$. Free endpoints give
+the sum over both labels,
+\[
+ Z_{\mathrm{open}}=\sum_{a,b}w_a(M^{L-1})_{ab}w_b
+                 =\mathbf w^{\mathsf T}M^{L-1}\mathbf w .
+\]
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  state/.style={circle,draw=argumentblue,fill=white,minimum size=16pt,inner sep=1pt}]
+ \node[font=\bfseries\small] at (1.75,1.17) {Open chain};
+ \node[font=\bfseries\small] at (8.20,1.17) {Periodic chain};
+ \foreach \i in {1,...,4} {
+   \node[state] (o\i) at ({1.16*(\i-1)},0) {$s_{\i}$};
+   \node[state] (p\i) at ({6.46+1.16*(\i-1)},0) {$s_{\i}$};
+ }
+ \foreach \a/\b in {1/2,2/3,3/4} {
+   \draw[->,thick,argumentblue] (o\a) -- (o\b);
+   \draw[->,thick,argumentblue] (p\a) -- (p\b);
+ }
+ \node[left=4pt] at (o1.west) {$w_{s_1}$};
+ \node[right=4pt] at (o4.east) {$w_{s_4}$};
+ \draw[->,thick] (p4) to[bend right=29]
+   node[above=1pt] {$M_{s_4s_1}$} (p1);
+ \node at (1.75,-.69) {$\mathbf w^{\mathsf T} M^3\mathbf w$};
+ \node at (8.20,-.69) {$\Tr(M^4)$};
+\end{tikzpicture}
+\captionof{figure}{The same four sites have three bonds on the open
+chain and four on the ring. The arrows show the order of the matrix product.}
+\end{modelgraphic}
+
+\textbf{A three-site check.}
+Take a two-state matrix $M=\begin{psmallmatrix}2&1\\1&2\end{psmallmatrix}$
+and $v=0$. A two-bond path from $+$ back to $+$ has weight
+$2\cdot2+1\cdot1=5$, and one from $+$ to $-$ has weight
+$2\cdot1+1\cdot2=4$. Multiplying once more gives
+\[
+ M^2=\begin{pmatrix}5&4\\4&5\end{pmatrix},
+ \qquad M^3=\begin{pmatrix}14&13\\13&14\end{pmatrix}.
+\]
+A three-site open chain with free endpoints sums all four entries of
+$M^2$, giving $Z_{\rm open}=18$. A three-site ring takes the trace
+of $M^3$, giving $Z_{\rm ring}=28$. Pinning one site of that ring
+to $+$ leaves the single contribution $(M^3)_{++}=14$.
+
+\clearpage
+\subsection*{The Ising ring as a worked example}
+\addcontentsline{toc}{subsection}{The Ising ring as a worked example}
+
+Take $s_i=\pm1$, $\varepsilon(a,b)=-Jab$, and $v=0$ with $J>0$.
+Write $K=\beta J$. In the order $(+1,-1)$, a parallel pair gives a
+diagonal entry and an antiparallel pair gives an off-diagonal entry
+\cite[sec.~5.3.1]{tong5}.
+\[
+ M=\begin{pmatrix}e^K&e^{-K}\\e^{-K}&e^K\end{pmatrix}.
+\]
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  spin/.style={circle,draw=argumentblue,fill=argumentblue!8,minimum size=20pt,inner sep=1pt}]
+ \foreach \offset/\rightspin/\kind/\en/\boltzmann in
+   {0/{\uparrow}/Parallel/{-J}/{e^K},4.55/{\downarrow}/Antiparallel/{+J}/{e^{-K}}} {
+   \begin{scope}[xshift=\offset cm]
+     \node[font=\bfseries\small] at (1.15,.72) {\kind};
+     \node[spin] (leftspin) at (0,0) {$\uparrow$};
+     \node[spin] (rightspin) at (2.3,0) {$\rightspin$};
+     \draw[model bond] (leftspin) -- node[above=1pt] {$\en$} (rightspin);
+     \node at (1.15,-.66) {Weight \(\boltzmann\)};
+   \end{scope}
+ }
+\end{tikzpicture}
+\captionof{figure}{Reversing both spins leaves the bond energy
+unchanged, so these two cases fill all four matrix entries.}
+\end{modelgraphic}
+
+Put $a=e^K$ and $b=e^{-K}$. Multiplying the matrix by each of the
+two normalised vectors gives
+\begin{align*}
+ M|v_+\rangle&=\frac{1}{\sqrt2}\binom{a+b}{a+b}=(a+b)|v_+\rangle,
+ & |v_+\rangle&=\frac{1}{\sqrt2}\binom{1}{1},\\
+ M|v_-\rangle&=\frac{1}{\sqrt2}\binom{a-b}{b-a}=(a-b)|v_-\rangle,
+ & |v_-\rangle&=\frac{1}{\sqrt2}\binom{1}{-1}.
+\end{align*}
+The two vectors are orthogonal. Writing
+$P_\pm=|v_\pm\rangle\langle v_\pm|$, we have
+$P_\pm^2=P_\pm$, $P_+P_-=0$, and $P_++P_-=I$. Thus
+$M=\lambda_+P_++\lambda_-P_-$ with
+$\lambda_+=2\cosh K$ and $\lambda_-=2\sinh K$.
+All mixed terms vanish when raising this sum to a power. The
+result in the spin basis is
+\[
+ M^r=\lambda_+^rP_++\lambda_-^rP_-
+    =\frac12\begin{pmatrix}
+       \lambda_+^r+\lambda_-^r & \lambda_+^r-\lambda_-^r\\
+       \lambda_+^r-\lambda_-^r & \lambda_+^r+\lambda_-^r
+     \end{pmatrix}.
+\]
+Tracing the $L$th power gives the ring partition function.
+With $t=\lambda_-/\lambda_+=\tanh K$, the result is
+\[
+ Z_{\rm ring}=\lambda_+^L+\lambda_-^L=\lambda_+^L(1+t^L).
+\]
+The pinned partition function is half of this, since the two diagonal
+entries of $M^L$ agree. In the open case $v=0$ gives
+$\mathbf w=(1,1)^{\mathsf T}=\sqrt2\,|v_+\rangle$, so
+$Z_{\rm open}=2\lambda_+^{L-1}$. The boundary vectors select which
+eigenmodes contribute.
+
+On a three-site ring, the two fully aligned configurations have energy
+$-3J$. Each of the other six has one parallel and two antiparallel
+bonds, giving energy $+J$. The direct sum $2e^{3K}+6e^{-K}$
+agrees with $(e^K+e^{-K})^3+(e^K-e^{-K})^3$.
+At $K=0$, $\lambda_+=2$ and $\lambda_-=0$, so $Z_{\rm ring}=2^L$
+counts all spin configurations with unit weight.
+
+\clearpage
+\subsection*{The thermodynamic limit and energy derivatives}
+\addcontentsline{toc}{subsection}{The thermodynamic limit and energy derivatives}
+
+For a finite square matrix, the trace of $M^L$ is the sum of the $L$th
+powers of its eigenvalues, counted with algebraic multiplicity.
+One way to see this is to triangularise $M$ over the complex numbers.
+The diagonal of the triangular matrix contains the eigenvalues, and
+its $L$th power has their $L$th powers on the diagonal.
+For finite real bond energies and $T>0$, each matrix entry is strictly
+positive. The Perron--Frobenius theorem then gives a simple positive
+eigenvalue $\lambda_0$ with $|\lambda_\alpha|<\lambda_0$ for every
+other eigenvalue \cite{mitpf}.
+
+For $q>1$, define $\rho=\max_{\alpha\ne0}|\lambda_\alpha|/\lambda_0$.
+At fixed parameters,
+\[
+ \frac{Z_{\rm ring}}{\lambda_0^L}
+ =1+\sum_{\alpha\ne0}\left(\frac{\lambda_\alpha}{\lambda_0}\right)^L,
+ \qquad
+ \left|\frac{Z_{\rm ring}}{\lambda_0^L}-1\right|\le(q-1)\rho^L .
+\]
+Thus $\ln Z_{\rm ring}/L\to\ln\lambda_0$ for $\rho<1$, which gives
+the limiting free energy per site $f=-\beta^{-1}\ln\lambda_0$.
+Here the bound applies as $L$ grows with the transfer matrix fixed.
+
+For the ferromagnetic Ising ring the correction is exactly $t^L$.
+At fixed $0<T<\infty$, $0<t<1$, so
+\[
+ f_L=-\frac{\ln Z_{\rm ring}}{\beta L}
+     =-\frac1\beta\ln(2\cosh K)-\frac{\ln(1+t^L)}{\beta L},
+ \qquad
+ 0\le f-f_L\le\frac{t^L}{\beta L}.
+\]
+The bound uses $\ln(1+x)\le x$ for $x\ge0$. Lowering $T$ at fixed $J$
+brings $t$ closer to one and increases the chain length needed for
+this relative correction to be small.
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{semilogyaxis}[report plot,width=.67\linewidth,height=4.55cm,
+  xlabel={Number of sites $L$},ylabel={$Z_{\rm ring}/\lambda_+^L-1$},
+  xmin=1.7,xmax=12.4,ymin=5e-6,ymax=1.5,
+  xtick={2,4,6,8,10,12},ytick={1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  samples at={2,...,12},legend pos=south west,
+  legend style={draw=none,fill=none,font=\footnotesize}]
+  \addplot[thick,argumentblue,mark=*,mark size=1.2pt]
+    {((exp(3.2)-1)/(exp(3.2)+1))^x};
+  \addlegendentry{$K=1.6$}
+  \addplot[thick,black,dashed,mark=square*,mark size=1.2pt]
+    {((exp(2)-1)/(exp(2)+1))^x};
+  \addlegendentry{$K=1.0$}
+  \addplot[thick,black!65,densely dotted,mark=triangle*,mark size=1.4pt]
+    {((exp(.8)-1)/(exp(.8)+1))^x};
+  \addlegendentry{$K=0.4$}
+ \end{semilogyaxis}
+\end{tikzpicture}
+\captionof{figure}{The finite-ring correction $t^L$ is a straight
+line on a logarithmic vertical scale. Its natural logarithm is
+$L\ln t$.}
+\end{modelgraphic}
+
+Differentiate before discarding the finite-size term to obtain the
+energy per spin. Since $\partial_\beta t=J(1-t^2)$,
+\begin{align*}
+ u_L
+ &=-\frac{1}{L}\partial_\beta\ln Z_{\rm ring}
+ =-Jt-J\frac{t^{L-1}(1-t^2)}{1+t^L}
+ =-J\frac{t+t^{L-1}}{1+t^L},\\
+ u_\infty&=-Jt,\qquad
+ c_\infty=\frac{du_\infty}{dT}
+ =k_B K^2(1-t^2).
+\end{align*}
+For the last derivative, $dK/dT=-K/T$.
+The free energy $-\beta^{-1}\ln(2\cosh K)$ is analytic for $T>0$,
+so this one-dimensional zero-field chain has no finite-temperature
+phase transition \cite[sec.~5.3.1]{tong5}.
+
+\clearpage
+\subsection*{Measuring an observable along the chain}
+\addcontentsline{toc}{subsection}{Measuring an observable along the chain}
+
+An observable $A(s_i)$ multiplies each configuration weight by
+the value it takes at site $i$. First fix that site to $a$. Its
+restricted weight is $(M^L)_{aa}$, so putting
+$\widehat A_{ab}=A(a)\delta_{ab}$ gives
+\[
+ \langle A_i\rangle
+ =\frac{\sum_a A(a)(M^L)_{aa}}{Z_{\rm ring}}
+ =\frac{\Tr(\widehat A M^L)}{\Tr(M^L)} .
+\]
+For two sites separated by $r$ bonds, fix the two states to $a,b$.
+The weighted sum over the interior of each path gives one matrix
+power. Multiplying by the observables and summing the endpoint
+states gives
+\begin{align*}
+ \langle A_iB_{i+r}\rangle
+ &=\frac{\sum_{a,b}A(a)(M^r)_{ab}B(b)(M^{L-r})_{ba}}{Z_{\rm ring}}\\
+ &=\frac{\Tr(\widehat A M^r\widehat B M^{L-r})}{\Tr(M^L)} .
+\end{align*}
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  insertion/.style={draw=argumentblue,fill=argumentblue!9,rounded corners=2pt,
+                    minimum width=25pt,minimum height=20pt}]
+ \node[insertion] (A) at (0,0) {$\widehat A$};
+ \node[insertion] (B) at (6.4,0) {$\widehat B$};
+ \draw[->,thick,argumentblue] (A.north east)
+   to[out=40,in=140] node[above=3pt] {$M^r$} (B.north west);
+ \draw[->,thick] (B.south west)
+   to[out=-140,in=-40] node[below=3pt] {$M^{L-r}$} (A.south east);
+ \node[left=8pt] at (A.west) {Site $i$};
+ \node[right=8pt] at (B.east) {Site $i+r$};
+\end{tikzpicture}
+\captionof{figure}{The two insertions divide the ring into paths with
+$r$ and $L-r$ bonds. Each matrix power sums over the sites inside its path.}
+\end{modelgraphic}
+
+For the zero-field Ising ring, reversing all spins gives
+$\langle s_i\rangle=0$. In the site basis let
+$\widehat S=\operatorname{diag}(1,-1)$. Multiplying
+$|v_\pm\rangle=(1,\pm1)^{\mathsf T}/\sqrt2$ by $\widehat S$ changes
+the sign of the second component, so $\widehat S|v_\pm\rangle
+=|v_\mp\rangle$. Acting on $|v_+\rangle$ in the trace,
+$M^{L-r}$ first contributes $\lambda_+^{L-r}$. The first spin
+insertion switches the mode, so $M^r$ then contributes
+$\lambda_-^r$. The last insertion switches back. Starting from
+$|v_-\rangle$ exchanges the two eigenvalues. Adding the diagonal
+contributions and dividing by the partition function gives
+\[
+ G_L(r)=\langle s_i s_{i+r}\rangle
+   =\frac{\lambda_-^r\lambda_+^{L-r}+\lambda_+^r\lambda_-^{L-r}}
+          {\lambda_+^L+\lambda_-^L}
+   =\frac{t^r+t^{L-r}}{1+t^L}.
+\]
+For fixed $r$ as $L\to\infty$, the term $t^{L-r}$ from propagating the
+subleading mode along the longer path vanishes. The remaining power
+of $t$ is an exponential in separation,
+\[
+ G(r)=t^r=e^{-r/\xi},\qquad \xi=\frac{1}{-\ln t}
+ \quad\text{in lattice spacings}.
+\]
+At $r=1$, the result gives $u_L=-J G_L(1)$, the same finite-ring bond
+energy found by differentiating the partition function. At $r=0$,
+$G_L(0)=1$ as required by $s_i^2=1$ and the zero mean spin.
+
+\clearpage
+\subsection*{Which eigenvalues control a correlation?}
+\addcontentsline{toc}{subsection}{Which eigenvalues control a correlation?}
+
+Consider a real symmetric transfer matrix with orthonormal
+eigenvectors $|v_\alpha\rangle$. Assume $\lambda_0>0$ is simple and
+dominates all other eigenvalues in modulus. At fixed separation $r$
+and $L\to\infty$, dividing $M^{L-r}$ by $\lambda_0^{L-r}$ leaves
+the projector $|v_0\rangle\langle v_0|$. The remaining $M^r$ can be
+expanded in the full eigenbasis. The two-point formula becomes
+\[
+ \lim_{L\to\infty}\langle A_i B_{i+r}\rangle
+ =\sum_\alpha
+   \langle v_0|\widehat A|v_\alpha\rangle
+   \langle v_\alpha|\widehat B|v_0\rangle
+   \left(\frac{\lambda_\alpha}{\lambda_0}\right)^r.
+\]
+The $\alpha=0$ term is $\langle A_i\rangle\langle B_{i+r}\rangle$ in
+the infinite chain, so subtraction leaves only the $\alpha\ne0$
+terms. For $A=B$ real and diagonal, the coefficient of each mode
+is $|\langle v_\alpha|\widehat A|v_0\rangle|^2$.
+\keyargument{The slowest decay comes from the largest subleading
+modulus with nonzero overlap.} For a single such eigenvalue
+$\lambda_*$ with $0<|\lambda_*|<\lambda_0$, the exponential envelope has
+$\xi^{-1}=\ln(\lambda_0/|\lambda_*|)$ in inverse lattice spacings.
+A negative $\lambda_*$ gives alternating signs in the leading
+term. \questionref{20} develops the same argument for a
+diagonalizable matrix using left and right eigenvectors.
+
+\textbf{Two observables on the same chain.}
+For a three-state example, take the bond weights
+\[
+ M=\begin{pmatrix}4&1&1\\1&3&1\\1&1&4\end{pmatrix}
+ \qquad \text{in the order }(-1,0,+1).
+\]
+Spin reversal exchanges the first and third entries. The odd vector
+$(|-1\rangle-|+1\rangle)/\sqrt2$ has eigenvalue $3$.
+On the even basis $\bigl((|-1\rangle+|+1\rangle)/\sqrt2,|0\rangle\bigr)$,
+the matrix is $\begin{psmallmatrix}5&\sqrt2\\ \sqrt2&3\end{psmallmatrix}$.
+Its characteristic equation $(5-\lambda)(3-\lambda)-2=0$ gives
+$4\pm\sqrt3$. The leading mode is therefore even, with
+$\lambda_0=4+\sqrt3$.
+
+The spin $s$ is odd under reversal, so its insertion takes the
+even leading vector into the odd mode. The occupation $s^2$ is even,
+so it couples to the other even mode after subtracting the mean.
+Both overlaps are nonzero. The odd spin overlap follows from the
+nonzero amplitude of the leading vector on $s=\pm1$. For occupation,
+both even eigenvectors have a nonzero component along the occupied
+basis state, and $\widehat{s^2}$ projects onto that component.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  mode/.style={draw=argumentblue,fill=argumentblue!8,rounded corners=2pt,
+               minimum height=27pt,minimum width=92pt,align=center}]
+ \node[mode] (lead) at (0,0) {Leading even mode\\$4+\sqrt3$};
+ \node[mode] (odd) at (6.4,.65) {Odd mode\\$3$};
+ \node[mode] (even) at (6.4,-.65) {Subleading even mode\\$4-\sqrt3$};
+ \draw[->,thick,argumentblue] (lead.east) -- node[above=2pt] {Spin $s$} (odd.west);
+ \draw[->,thick] (lead.east) -- node[below=2pt] {Occupation $s^2$} (even.west);
+\end{tikzpicture}
+\captionof{figure}{Spin reversal lets the two observables select
+different modes of the same transfer matrix. The leading component
+of the occupation insertion drops out of the connected correlation.}
+\end{modelgraphic}
+
+Consequently $\xi_s^{-1}=\ln[(4+\sqrt3)/3]$ and
+$\xi_{s^2}^{-1}=\ln[(4+\sqrt3)/(4-\sqrt3)]$. The spin correlations
+decay more slowly than the occupation correlations in this example.
+
+\clearpage
+\subsection*{Extending the construction}
+\addcontentsline{toc}{subsection}{Extending the construction}
+
+\textbf{A field on each site.}
+Add $-h\sum_i s_i$ to the Ising energy and put $B=\beta h$.
+The two half-field terms on a bond give the exponent
+$Kss'+B(s+s')/2$. Hence
+\[
+ M(h)=\begin{pmatrix}e^{K+B}&e^{-K}\\e^{-K}&e^{K-B}\end{pmatrix},
+ \qquad
+ \lambda_\pm=e^K\left(\cosh B\pm D\right),\quad
+ D=\sqrt{\sinh^2 B+e^{-4K}} .
+\]
+For a symmetric two-by-two matrix with diagonal entries $a,d$
+and off-diagonal entry $b$, the characteristic equation
+$(a-\lambda)(d-\lambda)-b^2=0$ gives eigenvalues
+$(a+d)/2\pm\sqrt{[(a-d)/2]^2+b^2}$. Substitution gives the pair above.
+At fixed $\beta,J$, differentiation with respect to $B$ brings down
+the total spin in the Boltzmann sum, giving
+$m_L=L^{-1}\partial_B\ln Z_{\rm ring}$. Put $t_h=\lambda_-/\lambda_+$
+in $Z_{\rm ring}=\lambda_+^L(1+t_h^L)$. Differentiation adds
+$t_h^{L-1}(\partial_B t_h)/(1+t_h^L)$ to $\partial_B\ln\lambda_+$.
+This term vanishes at fixed positive temperature because $|t_h|<1$,
+leaving
+\[
+ m_\infty=\partial_B\ln\lambda_+
+ =\frac{\sinh B+(\sinh B\cosh B)/D}{\cosh B+D}
+ =\frac{\sinh B}{D}.
+\]
+It tends to zero as $h\to0$ at fixed positive temperature, in
+agreement with the spin-flip symmetry at zero field.
+
+\textbf{Different weights on different bonds.}
+If bond $i$ has matrix $M_i$, the same index contraction gives
+$Z_{\rm ring}=\Tr(M_1M_2\cdots M_L)$. Keep the spatial order of
+the factors. If a pattern of $p$ bonds repeats and $p$ divides $L$,
+the product for one cell, $M_1\cdots M_p$, is raised to the power
+$L/p$, as in \questionref{5}. A label confined to one bond can
+instead be summed in its entry, as for its occupation
+in \questionref{2}.
+
+\textbf{Longer-range interactions.}
+For an energy of the form $\sum_i\mathcal E(s_i,s_{i+1},s_{i+2})$,
+retain the pair $(s_i,s_{i+1})$ as the state. The enlarged matrix has
+entries
+\[
+ \mathcal M_{(a,b),(b',c)}
+ =\delta_{b,b'}e^{-\beta\mathcal E(a,b,c)} .
+\]
+The Kronecker delta enforces agreement on the shared spin.
+The product around the ring then records each triple energy once,
+so tracing $\mathcal M^L$ again gives $Z_{\rm ring}$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,
+  slot/.style={draw=argumentblue,minimum width=24pt,minimum height=23pt,inner sep=1pt}]
+ \node[slot] at (0,0) {$a$};
+ \node[slot,fill=argumentblue!13] at (1,0) {$b$};
+ \node[slot,fill=argumentblue!13] at (5.2,0) {$b'$};
+ \node[slot] at (6.2,0) {$c$};
+ \draw[->,thick,argumentblue] (1.50,0)
+   -- node[above=3pt] {Keep the shared spin} (4.70,0);
+ \node[below=14pt] at (.5,0) {Old pair};
+ \node[below=14pt] at (5.7,0) {New pair};
+ \node[below=3pt] at (3.1,0) {$b'=b$};
+\end{tikzpicture}
+\captionof{figure}{Advancing one site replaces the old left spin
+with a new right spin. The two pair labels must agree on their overlap.}
+\end{modelgraphic}
+
+\textbf{Continuous states.}
+For a planar spin, the state label is $\theta$. A bond weight becomes
+a kernel, and matrix multiplication becomes integration. For example,
+in \questionref{16}, the one-bond weight is
+$\mathcal T(\theta,\theta')=e^{\beta\cos(\theta-\theta')}$ with
+the coupling set to one. Joining two bonds gives
+\[
+ (\mathcal T^2)(\theta,\theta'')
+ =\int_{-\pi}^{\pi}\frac{d\theta'}{2\pi}\,
+             \mathcal T(\theta,\theta')\mathcal T(\theta',\theta'').
+\]
+Closing the chain identifies its first and last angle, then
+integrates that common angle to obtain the partition function.

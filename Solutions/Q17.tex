@@ -1,0 +1,93 @@
+\question{17}{Phase transitions from eigenvalue crossings}
+For a periodic $L\times L$ lattice, $Z=\Tr(M^{L^2})$ with two dominant
+eigenvalues as listed below. Set $x=e^{\beta E_0}$, with $E_0$ the energy
+unit implicit in the supplied expressions. Classify each transition,
+find $T_c$ where applicable, and sketch the free energy.
+\[
+\begin{array}{c|cc}
+ &\lambda_1&\lambda_2\\\hline
+ (i)&12x+x^3&6x^2+8\\
+ (ii)&12x+x^2+6&10x^2\\
+ (iii)&12x+x^2&10x^2+8
+\end{array}
+\]
+
+\solution
+Following the setup in the question, take the two positive branches
+to control $L^{-2}\ln Z$ in the thermodynamic limit. Factoring out the
+larger branch leaves a correction to $L^{-2}\ln Z$ of at most
+$L^{-2}\ln2$ from the smaller branch. Thus
+$f=\min(f_1,f_2)$ with $f_i=-\beta^{-1}\ln\lambda_i$.
+Writing $d=\lambda_1-\lambda_2$ near a crossing gives
+\[
+ f_1-f_2=-\frac1\beta\ln\!\left(1+\frac{d}{\lambda_2}\right)
+        =-\frac{d}{\beta\lambda_2}+O(d^2).
+\]
+Since $dx/dT=-E_0x/(k_BT^2)\ne0$ at a finite $T_c$, a zero of order
+$p$ in $x-x_c$ has the same order in $T-T_c$.
+\keyargument{A crossing where
+$\lambda_1-\lambda_2$ has an odd-order zero of order $p$ makes
+$f^{(p)}(T)$ discontinuous.} The signs of $d$ on either side select
+different branches, while derivatives of order below $p$ agree at
+the crossing.
+
+\begin{enumerate}[label=(\roman*)]
+  \item $\lambda_1-\lambda_2=(x-2)^3$. The dominant branch switches at
+  $T_c=E_0/(k_B\ln2)$. The first and second derivatives of $f$ are
+  continuous, and the third jumps. In fact, with
+  $\lambda_c=\lambda_1(2)=\lambda_2(2)=32$, the branch difference is
+  $f_1-f_2=C_3(T-T_c)^3+O((T-T_c)^4)$, where
+  $C_3=-[x'(T_c)]^3/(\beta_c\lambda_c)>0$.
+  Branch~1 is selected below $T_c$ and branch~2 above it, so
+  $f'''(T_c^+)-f'''(T_c^-)=-6C_3$. By this derivative criterion
+  the transition is third order.
+  \item Setting $-9x^2+12x+6$ to zero gives $3x^2-4x-2=0$ and
+  $x_\pm=(2\pm\sqrt{10})/3$. Only $x_+$ lies in the physical range
+  $x>1$. The slope $12-18x_+=-6\sqrt{10}$ is nonzero, so the transition
+  is first order, with $T_c=E_0/(k_B\ln x_+)$. Branch~2 is
+  selected below $T_c$ and branch~1 above it. Writing
+  $\lambda_c=10x_+^2$, the entropy jump per site is
+  \[
+    s(T_c^+)-s(T_c^-)
+    =\frac{d'(x_+)\,x'(T_c)}{\beta_c\lambda_c}
+    =\frac{6\sqrt{10}\,E_0x_+}{T_c\lambda_c}>0 .
+  \]
+  Here $d'(x_+)$ is the derivative of the eigenvalue difference
+  with respect to $x$. The jump follows by differentiating
+  $f_1-f_2$ at equality.
+  \item $\lambda_1-\lambda_2=-(3x-2)^2-4<0$. Branch~2 always
+  dominates, giving no finite-temperature transition.
+\end{enumerate}
+
+\begin{modelgraphic}
+\pgfmathsetmacro{\tcA}{1/ln(2)}
+\pgfmathsetmacro{\tcB}{1/ln((2+sqrt(10))/3)}
+\begin{tikzpicture}
+\begin{axis}[report plot,title={(i) Third derivative jumps},
+ xlabel={$k_BT/E_0$},ylabel={$f/E_0$},xmin=.85,xmax=2.65,
+ ymin=-8.5,ymax=-3.6,xtick={\tcA},xticklabels={$k_BT_c/E_0$}]
+ \addplot[dashed,domain=.9:2.6] {-x*ln(12*exp(1/x)+exp(3/x))};
+ \addplot[dashed,domain=.9:2.6] {-x*ln(6*exp(2/x)+8)};
+ \addplot[thick,domain=.9:\tcA] {-x*ln(12*exp(1/x)+exp(3/x))};
+ \addplot[thick,domain=\tcA:2.6] {-x*ln(6*exp(2/x)+8)};
+ \addplot[only marks,mark=*,mark size=1.6pt]
+   coordinates {(\tcA,-5)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[report plot,title={(ii) First derivative jumps},
+ xlabel={$k_BT/E_0$},ylabel={$f/E_0$},xmin=.85,xmax=2.65,
+ ymin=-9,ymax=-3.8,xtick={\tcB},xticklabels={$k_BT_c/E_0$}]
+ \addplot[dashed,domain=.9:2.6] {-x*ln(12*exp(1/x)+exp(2/x)+6)};
+ \addplot[dashed,domain=.9:2.6] {-x*ln(10*exp(2/x))};
+ \addplot[thick,domain=.9:\tcB] {-x*ln(10*exp(2/x))};
+ \addplot[thick,domain=\tcB:2.6] {-x*ln(12*exp(1/x)+exp(2/x)+6)};
+ \addplot[only marks,mark=*,mark size=1.6pt]
+   coordinates {(\tcB,{-2-\tcB*ln(10)})};
+\end{axis}
+\end{tikzpicture}
+
+\captionof{figure}{Solid curves show the thermodynamic free energy.
+Dashed curves continue the subdominant branches.}
+\end{modelgraphic}

@@ -1,0 +1,71 @@
+\question{4}{Cubic anharmonicity and equilibrium}
+A classical particle on the line has
+$H=p^2/(2m)+kx^2/2+\lambda x^3$, with $k>0$.
+Find its heat capacity at $\lambda=0$. What change does a small
+positive $\lambda$ produce? Consider expanding the Boltzmann factor.
+
+\solution
+At $\lambda=0$, momentum and position each supply
+one quadratic term. Hence $\langle E\rangle=k_BT$ and $C=k_B$ by
+classical equipartition \cite{tong2}.
+
+\caveat{For every $\lambda>0$ the potential tends to $-\infty$ as
+$x\to-\infty$. The position integral diverges, so the stated
+Hamiltonian has no canonical heat capacity on the full line.}
+Indeed, for $u=-x\ge k/\lambda$ the potential satisfies
+$V(-u)=ku^2/2-\lambda u^3\le-\lambda u^3/2$. The Boltzmann factor
+there is at least $e^{\beta\lambda u^3/2}$, whose integral diverges
+for every $\beta>0$.
+
+A local expansion about the well starts with measuring $x$ in units
+of its harmonic thermal width $\ell=(\beta k)^{-1/2}$.
+The cubic Boltzmann exponent becomes $-g(x/\ell)^3$ with
+$g=\beta\lambda\ell^3=\lambda\sqrt{k_BT}/k^{3/2}$.
+Writing $\langle\cdot\rangle_0$ for the harmonic Gaussian average,
+formal termwise expansion gives
+\[
+ \frac{Z_{\mathrm{local}}}{Z_0}
+ =1-\beta\lambda\langle x^3\rangle_0
+   +\frac{\beta^2\lambda^2}{2}\langle x^6\rangle_0+O(g^4).
+\]
+\keyargument{The formal term linear in $g$ vanishes by parity.}
+The cubic-order term also vanishes. Integration by parts gives
+$\langle x^{2n}\rangle_0=(2n-1)\ell^2\langle x^{2n-2}\rangle_0$,
+so $\langle x^6\rangle_0=15\ell^6$. Taking the logarithm yields the
+same correction to second order.
+\[
+ \ln Z_{\mathrm{local}}=\ln Z_0+
+    \frac{\beta^2\lambda^2}{2}\langle x^6\rangle_0+O(g^4)
+   =\ln Z_0+\frac{15\lambda^2}{2\beta k^3}+O(g^4).
+\]
+Using $\langle E\rangle_{\rm local}=-\partial_\beta\ln Z_{\rm local}$
+and $C_{\rm local}=-k_B\beta^2\partial_\beta\langle E\rangle_{\rm local}$
+gives the formal corrections
+\[
+ \Delta\langle E\rangle_{\rm local}
+ =\frac{15\lambda^2}{2\beta^2 k^3}
+   +O(\beta^{-1}g^4),\qquad
+ \Delta C_{\rm local}
+ =\frac{15k_B\lambda^2}{\beta k^3}+O(k_Bg^4)
+ =15k_Bg^2+O(k_Bg^4).
+\]
+This expansion assumes $|g|\ll1$ and neglects the far tails.
+A confined realization would need to suppress the runaway side while
+leaving several thermal widths around $x=0$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{axis}[report plot,width=.64\linewidth,xlabel={$y=\lambda x/k$},
+  ylabel={$\lambda^2 V/k^3$},xmin=-.85,xmax=.55,
+  ymin=-.24,ymax=.28,xtick={-.75,-.333333,0,.5},
+  xticklabels={$-3/4$,$-1/3$,$0$,$1/2$},domain=-.84:.51]
+  \addplot[thick] {x^2/2+x^3};
+  \addplot[only marks,mark=*,mark size=1.4pt]
+   coordinates {(-.333333,{1/54}) (0,0)};
+  \node[anchor=south east,font=\footnotesize] at (axis cs:-.333333,{1/54}) {Barrier};
+  \node[anchor=north west,font=\footnotesize] at (axis cs:0,0) {Local minimum};
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{For $\lambda>0$, the cubic potential has a local well
+at the origin and falls without bound to the left.}
+\end{modelgraphic}

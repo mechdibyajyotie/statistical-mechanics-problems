@@ -1,0 +1,90 @@
+\question{16}{The periodic classical XY chain}
+Planar unit spins on a periodic chain interact via
+$H=-\sum_i\cos(\theta_i-\theta_{i+1})$. Express $Z$ in terms of the
+modified Bessel function $I_0$ or its Fourier coefficients, using the
+normalized angular measure $d\theta/(2\pi)$.
+
+\solution
+The transfer operator has kernel $e^{\beta\cos(\theta-\theta')}$.
+\keyargument{The Fourier modes $e^{in\theta}$ diagonalize this convolution.}
+For $\mathcal T$ the transfer operator and $u=\theta-\theta'$,
+\[
+ (\mathcal T e^{in(\cdot)})(\theta)
+ =\int_{-\pi}^{\pi}\frac{d\theta'}{2\pi}\,
+      e^{\beta\cos(\theta-\theta')}e^{in\theta'}
+ =e^{in\theta}\int_{-\pi}^{\pi}\frac{du}{2\pi}
+      e^{\beta\cos u}e^{-inu}.
+\]
+Periodicity lets us shift the interval of integration after substitution.
+The eigenvalues are therefore
+\[
+ I_n(\beta)=\int_{-\pi}^\pi\frac{d\theta}{2\pi}
+                        e^{\beta\cos\theta}e^{-in\theta},
+ \qquad n\in\mathbb{Z},
+\]
+by the modified Bessel generating function \cite{dlmfbessel}. Closing the
+chain forms the trace, so
+\[
+ Z_L=\sum_{n\in\mathbb Z} I_n(\beta)^L
+     =I_0(\beta)^L+2\sum_{n\ge1} I_n(\beta)^L .
+\]
+The two-site ring gives a direct check. The periodic Hamiltonian
+counts both bonds, so its weight is
+$e^{2\beta\cos(\theta_1-\theta_2)}$. Integrating the relative angle
+with the normalized measure gives $Z_2=I_0(2\beta)$, which equals
+$\sum_{n\in\mathbb Z} I_n(\beta)^2$ by the trace formula.
+
+For an open chain of $L$ sites the exact result is $I_0(\beta)^{L-1}$,
+since integrating out each end yields $I_0$. For the periodic chain at
+fixed finite $\beta$, taking the absolute value inside the integral
+gives the strict bound $|I_n|<I_0$ for $n\ne0$, since the phase
+$e^{-in\theta}$ varies over the positive kernel. Two integrations by
+parts in the coefficient integral give $I_n=O(n^{-2})$ at fixed
+$\beta$, since the kernel is smooth and periodic. Absolute summability
+then implies
+$q=\sup_{n\ne0}|I_n/I_0|<1$. Consequently
+\[
+ \left|\frac{Z_L}{I_0^L}-1\right|
+ \le q^{L-1}\sum_{n\ne0}\left|\frac{I_n}{I_0}\right|
+ \longrightarrow 0,
+ \qquad \frac{\ln Z_L}{L}\longrightarrow\ln I_0(\beta).
+\]
+With an unnormalized angular measure
+the finite-chain $Z_L$ gains a factor $(2\pi)^L$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center)]
+ \draw[model bond] (0,0) -- (4.45,0);
+ \draw[model bond,dashed] (0,0) to[bend right=26] (4.45,0);
+ \foreach \position/\angle/\index in {0/70/{i-1},2.2/49/i,4.45/128/{i+1}} {
+   \node[model site] at (\position,0) {};
+   \draw[->,argumentblue,thick] (\position,0) -- ++(\angle:1)
+     node[above] {$\mathbf{s}_{\index}$};
+ }
+ \draw[->,thin] (2.61,0) arc (0:49:.41);
+ \node at (2.88,.3) {$\theta_i$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+ \begin{axis}[report plot,xlabel={$\beta$},ylabel={$Z_L/I_0(\beta)^L$},
+  xmin=0,xmax=3.1,ymin=.93,ymax=3.03,
+  legend pos=north west,legend style={draw=none,font=\footnotesize}]
+  % Evaluate the Bessel sum for |n| <= 20 at spacing 0.25.
+  \addplot[thick] coordinates {
+   (0,1.000000) (.25,1.030888) (.5,1.119425) (.75,1.254640)
+   (1,1.422143) (1.25,1.607748) (1.5,1.799903) (1.75,1.990561)
+   (2,2.174907) (2.25,2.350582) (2.5,2.516841) (2.75,2.673876)
+   (3,2.822350)};
+  \addlegendentry{$L=2$}
+  \addplot[thick,dashed] coordinates {
+   (0,1.000000) (.25,1.000473) (.5,1.006918) (.75,1.030352)
+   (1,1.079677) (1.25,1.156599) (1.5,1.256137) (1.75,1.370206)
+   (2,1.490961) (2.25,1.612506) (2.5,1.731164) (2.75,1.845047)
+   (3,1.953459)};
+  \addlegendentry{$L=4$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{A three-site ring of planar spins and the finite-ring
+correction to the leading transfer eigenvalue. At fixed $\beta$, the
+ratio approaches one as $L$ increases.}
+\end{modelgraphic}

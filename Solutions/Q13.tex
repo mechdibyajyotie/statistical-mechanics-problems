@@ -1,0 +1,73 @@
+\question{13}{Exact transfer matrix of the Blume--Capel chain}
+For the periodic chain in \questionref{12}, let
+$s_i\in\{-1,0,1\}$, $N=\sum_i s_i^2$ and
+$H=-J\sum_i s_i s_{i+1}+\mu N-h\sum_i s_i$. Find $M$ such that
+$Z(\beta,\mu,h)=\Tr(M^L)$. Express the density $\rho=\langle N\rangle/L$
+and the number fluctuation per site $\Var(N)/L$ using the leading eigenvalue
+$\lambda_{\max}$ in the thermodynamic limit.
+
+\solution
+Assign half of each onsite term to the bond on either side. The
+exponent on a bond then contains the whole interaction and half the
+occupancy cost and field energy from each endpoint.
+\[
+ M_{ss'}=\exp\!\left[\beta Jss'-\frac{\beta\mu}{2}(s^2+s'^2)
+                              +\frac{\beta h}{2}(s+s')\right].
+\]
+In the order $-1,0,+1$ this is
+\[
+ M=\begin{pmatrix}
+ e^{\beta(J-\mu-h)}&e^{-\beta(\mu+h)/2}&e^{-\beta(J+\mu)}\\
+ e^{-\beta(\mu+h)/2}&1&e^{-\beta(\mu-h)/2}\\
+ e^{-\beta(J+\mu)}&e^{-\beta(\mu-h)/2}&e^{\beta(J-\mu+h)}
+ \end{pmatrix}.
+\]
+The cyclic product recovers $e^{-\beta H}$, so $Z=\Tr(M^L)$.
+Because $H$ contains $+\mu N$, $\partial_\mu Z=-\beta Z\langle N\rangle$
+and $\partial_\mu^2 Z=\beta^2Z\langle N^2\rangle$. Hence
+\[
+ \keyargument{\partial_\mu\ln Z=-\beta\langle N\rangle},\qquad
+ \partial_\mu^2\ln Z
+ =\frac{\partial_\mu^2 Z}{Z}
+    -\left(\frac{\partial_\mu Z}{Z}\right)^2
+ =\beta^2\bigl(\langle N^2\rangle-\langle N\rangle^2\bigr).
+\]
+At finite positive $T$ the matrix is strictly positive and its Perron
+eigenvalue is simple and dominant. Factoring that eigenvalue out of
+the trace and labelling the other eigenvalues $\lambda_1,\lambda_2$ gives
+\[
+ \frac{\ln Z}{L}=\ln\lambda_{\max}
+  +\frac1L\ln\!\left[1+\sum_{j=1}^2
+                  \left(\frac{\lambda_j}{\lambda_{\max}}\right)^L\right].
+\]
+The first two $\mu$ derivatives of the correction also vanish in
+the limit. To see this, project out the leading eigenvector with
+$P$ and write $R=M/\lambda_{\max}-P$. The sum in the logarithm is
+$\Tr(R^L)$. The simple eigenvalue and its projector vary smoothly
+with $\mu$, and the symmetric matrix $R$ has norm at most $q<1$
+in a neighbourhood of the chosen parameters. Differentiating $R^L$
+once produces $L$ terms with $L-1$ undifferentiated factors.
+Differentiating twice produces at most $L^2$ terms with at least
+$L-2$ such factors. These polynomial factors cannot prevent
+$q^{L-2}$ from tending to zero. Dividing the number cumulants by $L$
+therefore gives
+\[
+ \rho=-\frac1\beta\partial_\mu\ln\lambda_{\max},\qquad
+ \frac{\Var(N)}L=\frac1{\beta^2}\partial_\mu^2\ln\lambda_{\max}.
+\]
+The thermodynamic chemical potential for adsorption is $-\mu$ with the
+energy convention of this question.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \node[draw,rounded corners=2pt,minimum size=17pt,fill=argumentblue!15] at (0,0) {$\downarrow$};
+ \node[draw,rounded corners=2pt,minimum size=17pt] at (1.65,0) {};
+ \node[draw,rounded corners=2pt,minimum size=17pt,fill=argumentblue!15] at (3.3,0) {$\uparrow$};
+ \node[below=10pt] at (0,0) {$s=-1$};
+ \node[below=10pt] at (1.65,0) {$s=0$};
+ \node[below=10pt] at (3.3,0) {$s=+1$};
+\end{tikzpicture}
+\captionof{figure}{The three local states of the Blume--Capel chain.
+The middle state is vacant. Both occupied states contribute one to $N$.}
+\label{fig:blume-capel-states}
+\end{modelgraphic}

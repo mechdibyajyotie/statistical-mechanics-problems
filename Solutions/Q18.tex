@@ -1,0 +1,56 @@
+\question{18}{Indexing a periodic cubic lattice}
+The sites of a periodic $L\times L\times L$ cubic lattice have coordinates
+$(x,y,z)$ with $0\le x,y,z<L$.
+\begin{enumerate}
+  \item Find a bijection $k=f(x,y,z)$ onto $0\le k<L^3$.
+  \item Index the six directions as $+x,+y,+z,-x,-y,-z$. Find the function
+        $g_m(x,y,z)$ that returns the index of the neighbour in direction $m$.
+\end{enumerate}
+
+\solution
+\keyargument{Write $k$ in base $L$, with $x$ the least significant digit.}
+For $L\ge2$, repeated division by $L$ gives
+\[
+ k=Lq_1+x,\qquad q_1=Lz+y,\qquad 0\le x,y,z<L.
+\]
+The remainders and quotients are unique. Also the largest index is
+$(L-1)(1+L+L^2)=L^3-1$. Hence the map and its inverse are
+\[
+ f(x,y,z)=x+Ly+L^2z,\qquad
+ (x,y,z)=\bigl(k\bmod L,\lfloor k/L\rfloor\bmod L,\lfloor k/L^2\rfloor\bigr).
+\]
+For $L=1$ the only site has index~0. Define $[a]_L=a\bmod L$ as a
+nonnegative remainder. Increment or decrement only the coordinate
+in the chosen direction, then reduce it modulo $L$. For example,
+the $+x$ neighbour of $(L-1,y,z)$ has first coordinate $[L]_L=0$.
+\begin{align*}
+ g_0&=f([x+1]_L,y,z), & g_3&=f([x-1]_L,y,z),\\
+ g_1&=f(x,[y+1]_L,z), & g_4&=f(x,[y-1]_L,z),\\
+ g_2&=f(x,y,[z+1]_L), & g_5&=f(x,y,[z-1]_L).
+\end{align*}
+For $L\le2$, opposite directions lead to the same site.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center),
+  x={(1cm,0cm)},y={(.53cm,.44cm)},z={(0cm,1cm)}]
+ \draw[model bond,->] (-1.4,0,0) -- (1.4,0,0) node[right] {$+x$};
+ \draw[model bond,->] (0,-1.55,0) -- (0,1.55,0) node[above right] {$+y$};
+ \draw[model bond,->] (0,0,-1.05) -- (0,0,1.05) node[above] {$+z$};
+ \foreach \point in {(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,.8),(0,0,-.8)}
+   \node[model site] at \point {};
+ \node[model filled] at (0,0,0) {};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center)]
+ \draw[model bond] (0,0) -- (1,0) (2.3,0) -- (3.3,0);
+ \node at (1.65,0) {$\cdots$};
+ \foreach \position/\site in {0/0,1/1,2.3/{L-2},3.3/{L-1}} {
+   \node[model site] at (\position,0) {};
+   \node[below=3pt] at (\position,0) {$\site$};
+ }
+ \draw[->,argumentblue,thick] (3.3,.09) to[bend right=39]
+   node[above] {$+x$ wraps} (0,.09);
+\end{tikzpicture}
+\captionof{figure}{The six neighbour directions and the wrap along one
+periodic row at fixed $y,z$.}
+\end{modelgraphic}

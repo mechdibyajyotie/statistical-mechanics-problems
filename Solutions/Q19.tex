@@ -1,0 +1,59 @@
+\question{19}{Particle-number distribution of a lattice gas}
+On a periodic chain of length $L$, each site has occupation $n_i\in\{0,1\}$.
+The energy is
+\[
+ E=\epsilon\sum_{i=1}^L(n_i+2n_{i+1}+3n_{i+2}).
+\]
+Find the distribution of $N=\sum_i n_i$ in contact with a bath at
+temperature $T$ and chemical potential $\mu$.
+
+\solution
+\keyargument{A periodic shift permutes the sites, so each of the three
+occupation sums equals $N$.} Then $E=\epsilon(1+2+3)N=6\epsilon N$.
+Put $z=e^{\beta(\mu-6\epsilon)}$. The grand canonical weight of each
+pattern is $e^{-\beta(E-\mu N)}=z^N$. Choosing the $N$ occupied sites
+gives $\binom{L}{N}$ such patterns, so
+\[
+ Z=\sum_{N=0}^L\binom{L}{N}z^N=(1+z)^L,\qquad
+ P(N)=\frac{\binom{L}{N}z^N}{(1+z)^L}
+     =\binom{L}{N}p^N(1-p)^{L-N},\qquad p=\frac{z}{1+z}.
+\]
+The weight of a pattern also factorises as $\prod_i z^{n_i}$, so
+after division by $(1+z)^L$ each $n_i$ is an independent Bernoulli
+variable with $P(n_i=1)=p$. Therefore
+\[
+ \langle N\rangle=\sum_i\langle n_i\rangle=Lp,\qquad
+ \Var(N)=\sum_i\bigl(\langle n_i^2\rangle-\langle n_i\rangle^2\bigr)
+        =Lp(1-p),
+\]
+where the cross covariances vanish and $n_i^2=n_i$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center)]
+ \draw[model bond] (0,0) -- (3.92,0);
+ \draw[model bond,dashed] (0,0) to[bend left=27] (3.92,0);
+ \foreach \i in {0,...,7} \node[model site] at (.56*\i,0) {};
+ \foreach \i in {0,2,5} \node[model filled] at (.56*\i,0) {};
+ \node[below=6pt] at (1.96,0) {One pattern with $L=8$, $N=3$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+ \begin{axis}[report plot,xlabel={$N$},ylabel={$P(N)$},
+  xmin=-.4,xmax=8.4,ymin=0,ymax=.39,xtick={0,2,4,6,8},
+  legend pos=north east,legend style={draw=none,font=\footnotesize}]
+  \addplot[only marks,mark=*,mark size=1.7pt] coordinates {
+   (0,{6561/65536}) (1,{17496/65536}) (2,{20412/65536})
+   (3,{13608/65536}) (4,{5670/65536}) (5,{1512/65536})
+   (6,{252/65536}) (7,{24/65536}) (8,{1/65536})};
+  \addlegendentry{$p=1/4$}
+  \addplot[only marks,mark=o,mark size=2.5pt] coordinates {
+   (8,{6561/65536}) (7,{17496/65536}) (6,{20412/65536})
+   (5,{13608/65536}) (4,{5670/65536}) (3,{1512/65536})
+   (2,{252/65536}) (1,{24/65536}) (0,{1/65536})};
+  \addlegendentry{$p=3/4$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Filled sites are occupied. On the eight-site ring,
+increasing the occupancy probability from $1/4$ to $3/4$ moves
+the mean particle number from two to six.}
+\end{modelgraphic}

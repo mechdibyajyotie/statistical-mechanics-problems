@@ -1,0 +1,56 @@
+\question{14}{Scaling of order parameter and susceptibility}
+For $\epsilon>0$, let
+\[
+ \phi(\epsilon)=\int_0^\infty q(x,\epsilon)\,dx,\qquad
+ \chi(\epsilon)=\int_0^\infty x^2 q(x,\epsilon)\,dx,\qquad
+ q(x,\epsilon)=x^{-a}g(\epsilon/x^b).
+\]
+Find $a,b$ if $\phi\sim\epsilon^{\beta_{\rm exp}}$ and
+$\chi\sim\epsilon^{-\gamma_{\rm exp}}$ near criticality.
+
+\solution
+The order parameter and susceptibility are two moments of the same
+function, so a single change of variables gives both powers. Take
+$b\ne0$ and suppose the rescaled zeroth and second moments converge
+to finite, nonzero integrals that control the leading behaviour.
+\keyargument{Writing $x=\epsilon^{1/b}y$} sets $\epsilon/x^b=y^{-b}$.
+The factor $x^{j-a}$ supplies a power $\epsilon^{(j-a)/b}$ and the
+Jacobian supplies $\epsilon^{1/b}$. Thus
+\[
+ \int_0^\infty x^j q(x,\epsilon)\,dx
+ =\epsilon^{(j+1-a)/b}\int_0^\infty y^{j-a}g(y^{-b})\,dy .
+\]
+The integral on the right is independent of $\epsilon$.
+Equivalently, the change $t=y^{-b}$ writes this amplitude as
+$|b|^{-1}\int_0^\infty t^{-1-(j+1-a)/b}g(t)\,dt$.
+If the kernel is specified, this expression lets us check
+convergence at its two ends before matching powers.
+For $j=0,2$, respectively,
+$(1-a)/b=\beta_{\rm exp}$ and $(3-a)/b=-\gamma_{\rm exp}$.
+Subtracting the first equation from the second gives
+$2/b=-\gamma_{\rm exp}-\beta_{\rm exp}$. Substituting back gives
+\[
+ b=-\frac{2}{\beta_{\rm exp}+\gamma_{\rm exp}},\qquad
+ a=1+\frac{2\beta_{\rm exp}}{\beta_{\rm exp}+\gamma_{\rm exp}}.
+\]
+If both measured exponents are positive, this form requires $b<0$.
+If their sum vanishes there is no finite $b$ satisfying the two moment
+relations. \caveat{A cutoff-dominated moment can change the inferred exponent.}
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{loglogaxis}[report plot,width=.64\linewidth,
+  xlabel={$\epsilon/\epsilon_0$},ylabel={Ratio to value at $\epsilon_0$},
+  xmin=.025,xmax=1.07,ymin=.14,ymax=45,domain=.03:1,
+  legend pos=north east,legend style={draw=none,font=\footnotesize}]
+  \addplot[thick] {sqrt(x)};
+  \addlegendentry{$\phi/\phi(\epsilon_0)$}
+  \addplot[thick,dashed] {1/x};
+  \addlegendentry{$\chi/\chi(\epsilon_0)$}
+ \end{loglogaxis}
+\end{tikzpicture}
+\captionof{figure}{Illustrative exponents $\beta_{\rm exp}=1/2$ and
+$\gamma_{\rm exp}=1$. Moving toward criticality to the left, the order
+parameter vanishes while the susceptibility grows. The slopes on the
+log--log axes are $1/2$ and $-1$.}
+\end{modelgraphic}

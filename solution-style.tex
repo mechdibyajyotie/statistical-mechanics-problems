@@ -1,0 +1,75 @@
+% Article layout adapted from ISING_Model/main.tex.
+\usepackage{scrextend}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{capt-of}
+\usepackage{tocloft}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+
+\changefontsizes[13pt]{10.5pt}
+\definecolor{argumentblue}{HTML}{17468A}
+\definecolor{caveatred}{HTML}{A52B2B}
+
+\hypersetup{pdftitle={Statistical Mechanics Questions and Solutions},
+  linktoc=all,bookmarksnumbered=true}
+
+\renewcommand{\cfttoctitlefont}{\huge\bfseries}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{.8em}
+\renewcommand{\cftsecfont}{\bfseries\color{argumentblue}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{argumentblue}}
+\setlength{\cftbeforesecskip}{.9em}
+\setlength{\cftbeforesubsecskip}{.12em}
+\cftsetindents{subsection}{1.6em}{2em}
+
+\pgfplotsset{compat=1.18}
+\pgfplotsset{report plot/.style={
+  width=.47\linewidth, height=4.7cm, scale only axis=false,
+  axis lines=left, tick label style={font=\footnotesize},
+  label style={font=\small}, title style={font=\small},
+  every axis plot/.append style={black}, samples=65
+}}
+\tikzset{
+  model diagram/.style={font=\small, >=Latex, line cap=round, line join=round},
+  model site/.style={circle, draw, fill=white, inner sep=0pt, minimum size=5pt},
+  model filled/.style={model site, fill=argumentblue},
+  model pin/.style={model site, fill=argumentblue!18, draw=argumentblue,
+                    minimum size=15pt, thick},
+  model bond/.style={thick}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em plus .15em}
+\setlist[enumerate]{label=(\alph*), itemsep=.2em, topsep=.25em}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\newcommand{\keyargument}[1]{\textcolor{argumentblue}{#1}}
+\newcommand{\caveat}[1]{\textcolor{caveatred}{#1}}
+\newcounter{question}
+\newcommand{\question}[2]{%
+  \refstepcounter{question}%
+  \expanded{\noexpand\subsection
+    [\noexpand\protect\noexpand\numberline{\thequestion}\unexpanded{#2}]%
+    {Question \thequestion. \unexpanded{#2}}}%
+  \label{ques:#1}%
+}
+\newcommand{\questionref}[1]{Question~\ref{ques:#1}}
+\newcommand{\solution}{%
+  \par\addvspace{.7em}%
+  \noindent\textbf{Solution}\par\nopagebreak\noindent\ignorespaces
+}
+\newenvironment{modelgraphic}
+  {\par\medskip\noindent\begin{minipage}{\linewidth}\centering}
+  {\end{minipage}\par\medskip}

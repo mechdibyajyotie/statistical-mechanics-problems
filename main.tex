@@ -1,0 +1,96 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\input{solution-style}
+\hypersetup{pdfauthor={Dibyajyoti Mech}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+  \vspace*{\stretch{2}}
+  {\huge\bfseries Statistical Mechanics\par}
+  \vspace{.75em}
+  {\Large Questions and Solutions\par}
+  \vspace{2.5em}
+  {\small Solutions prepared by\par}
+  \smallskip
+  {\large\bfseries Dibyajyoti Mech\footnote{IISER Kolkata, BS--MS, 2020--25.}\par}
+  \vspace{1.4em}
+  {\small Course instructor\par}
+  \smallskip
+  {\large\bfseries Dr.\ Pradeep Kumar Mohanty\par}
+  \smallskip
+  IISER Kolkata\par
+  \vspace*{\stretch{3}}
+\end{titlepage}
+\setcounter{footnote}{0}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pdfbookmark[1]{\contentsname}{contents}
+\tableofcontents
+
+\medskip
+\textit{Notation.} Throughout, $\beta=(k_BT)^{-1}$.
+
+\clearpage
+\pagenumbering{arabic}
+\input{transfer-matrix}
+
+\clearpage
+\section{Counting and canonical equilibrium}
+\input{Solutions/Q18}
+\input{Solutions/Q3}
+\input{Solutions/Q9}
+\input{Solutions/Q11}
+\input{Solutions/Q22}
+\input{Solutions/Q25}
+\input{Solutions/Q10}
+\input{Solutions/Q8}
+\input{Solutions/Q4}
+
+\section{Grand canonical ensembles}
+\input{Solutions/Q19}
+\input{Solutions/Q6}
+
+\section{Transfer matrices and correlations}
+\input{Solutions/Q1}
+\input{Solutions/Q5}
+\input{Solutions/Q7_23}
+\input{Solutions/Q15}
+\input{Solutions/Q2}
+\input{Solutions/Q24}
+\input{Solutions/Q13}
+\input{Solutions/Q16}
+\input{Solutions/Q20}
+
+\section{Phase transitions and scaling}
+\input{Solutions/Q17}
+\input{Solutions/Q12}
+\input{Solutions/Q14}
+\input{Solutions/Q21}
+
+\begin{thebibliography}{9}
+\bibitem{tong1}
+D. Tong, \emph{Statistical Physics}, sec.~1, Fundamentals of Statistical Mechanics.
+\href{https://davidtong.org/pdfs/teaching/statistical-physics/statphys1.pdf}{Lecture notes}.
+\bibitem{tong2}
+D. Tong, \emph{Statistical Physics}, sec.~2, Classical Gases.
+\href{https://davidtong.org/pdfs/teaching/statistical-physics/statphys2.pdf}{Lecture notes}.
+\bibitem{tong5}
+D. Tong, \emph{Statistical Physics}, sec.~5, Phase Transitions.
+\href{https://davidtong.org/pdfs/teaching/statistical-physics/statphys5.pdf}{Lecture notes}.
+\bibitem{dlmfbeta}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.12.E1}{Euler's beta integral, eq.~5.12.1}.
+\bibitem{dlmfbessel}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.35.E1}{Modified Bessel generating function, eq.~10.35.1}.
+\bibitem{arovas}
+D. P. Arovas, \emph{Thermodynamics and Statistical Mechanics}, sec.~7.11.1, Blume--Capel model.
+\href{https://courses.physics.ucsd.edu/2012/Fall/physics140a/LECTURES/CH07.pdf}{Lecture notes}.
+\bibitem{mitpf}
+MIT OpenCourseWare, \emph{Linear Algebra}, 18.642, lecture 2.1, Perron--Frobenius theorem.
+\href{https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/mit18_642_f24_lec02_1.pdf}{Lecture notes}.
+\end{thebibliography}
+\end{document}

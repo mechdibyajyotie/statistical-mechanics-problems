@@ -1,0 +1,81 @@
+\question{10}{Energy and heat capacity of a dumbbell}
+Two masses $m$ are attached by a spring of stiffness $k$ and held at temperature
+$T$. How do their mean energy and heat capacity depend on $T$?
+
+\solution
+For the one-dimensional calculation, I take a free classical dumbbell
+with one harmonic displacement $u$ from the spring's equilibrium length.
+If the particle momenta are $p_1,p_2$, write $P=p_1+p_2$ and
+$p=(p_2-p_1)/2$, conjugate to the relative displacement. Then
+\[
+ \frac{p_1^2+p_2^2}{2m}
+ =\frac{(P/2-p)^2+(P/2+p)^2}{2m}
+ =\frac{P^2}{4m}+\frac{p^2}{m}.
+\]
+Adding the spring energy gives
+\[
+ H=\frac{P^2}{4m}+\frac{p^2}{m}+\frac{k u^2}{2}.
+\]
+The center-of-mass coordinate contributes a temperature-independent box
+factor. Each of the three quadratic terms gives a Gaussian integral
+proportional to $\beta^{-1/2}$. Thus $Z\propto\beta^{-3/2}$ and
+$-\partial_\beta\ln Z=3/(2\beta)$, giving $C=3k_B/2$.
+\keyargument{Each term contributes $k_BT/2$, as required by classical
+equipartition} \cite{tong2}.
+If the center of mass is held fixed, the internal vibration alone gives
+$\langle E\rangle=k_BT$ and $C=k_B$.
+
+\textbf{A freely rotating dumbbell in three dimensions.}
+Take a central spring with energy $k(r-\ell)^2/2$, where
+$r=|\mathbf r_2-\mathbf r_1|$ and $\ell\ge0$ is its equilibrium
+length. The six Cartesian momentum integrals contribute $\beta^{-3}$.
+The angular integral is constant, and the radial measure is $r^2\,dr$.
+Thus
+\[
+ Z\propto\beta^{-3}\int_0^\infty r^2e^{-A(r-\ell)^2}\,dr,\qquad
+ A=\frac{\beta k}{2}.
+\]
+Substitute $u=\sqrt A(r-\ell)$ and write $x=\sqrt A\,\ell$.
+The remaining integral is $A^{-3/2}F(x)$, where
+\begin{align*}
+ F(x)&=\int_{-x}^{\infty}(u+x)^2e^{-u^2}\,du\\
+     &=\left(x^2+\frac12\right)\int_{-x}^{\infty}e^{-u^2}\,du
+       +\frac{x}{2}e^{-x^2}.
+\end{align*}
+The second line follows by expanding $(u+x)^2$ and integrating the
+$u$ and $u^2$ terms by parts. With $G(x)=\int_{-x}^{\infty}e^{-u^2}\,du$,
+the derivatives simplify to $F'=2xG+e^{-x^2}$ and $F''=2G$.
+Since $Z\propto\beta^{-9/2}F(x)$ and $\partial_\beta x=x/(2\beta)$,
+define $g(x)=xF'(x)/F(x)$ to obtain
+\[
+ \langle E\rangle=\frac{k_BT}{2}[9-g(x)],\qquad
+ \frac{C}{k_B}=\frac{9-g(x)}2+\frac{xg'(x)}4 .
+\]
+The heat-capacity formula uses $T\,dx/dT=-x/2$. These formulas give
+the temperature dependence within the classical central-spring model.
+
+For $x\gg1$, radial excursions are small compared with $\ell$.
+Then $F(x)\sim\sqrt{\pi}\,x^2$ and $Z\propto\beta^{-7/2}$ to
+leading order. This gives $\langle E\rangle\simeq 7k_BT/2$ and
+$C\simeq 7k_B/2$, the rigid-rotor and harmonic-vibration result
+\cite{tong2}. For $\ell=0$, $x=0$ at every $T$ and $F(0)$ is
+constant, so $\langle E\rangle=9k_BT/2$ and $C=9k_B/2$ exactly in
+the classical model. At fixed $\ell>0$, the same values give the
+leading high-temperature behaviour as $x\to0$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \draw[->] (-.65,0) -- (5.7,0) node[right] {$x$};
+ \draw[model bond,decorate,decoration={coil,aspect=.35,
+   segment length=5pt,amplitude=3pt}] (.5,0) -- (4.5,0);
+ \draw[dashed] (2.5,-.48) -- (2.5,.61);
+ \node[model pin,minimum size=19pt] at (.5,0) {$m$};
+ \node[model pin,minimum size=19pt] at (4.5,0) {$m$};
+ \node[below=9pt] at (.5,0) {$x_1$};
+ \node[below=9pt] at (4.5,0) {$x_2$};
+ \node[below=12pt] at (2.5,0) {$X=(x_1+x_2)/2$};
+ \draw[<->] (.5,.66) -- node[above] {$x_2-x_1=\ell+u$} (4.5,.66);
+\end{tikzpicture}
+\captionof{figure}{The one-dimensional dumbbell, with centre of mass $X$
+and spring extension $u$ relative to the equilibrium length $\ell$.}
+\end{modelgraphic}

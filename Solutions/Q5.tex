@@ -1,0 +1,76 @@
+\question{5}{Alternating Ising bonds}
+A periodic Ising chain has $H=-\sum_i J_i s_i s_{i+1}$ with
+$J_i=1+(-1)^i\epsilon$ in the stated energy units. Find a matrix $A$ for
+which $Z=\Tr(A^L)$ and determine whether varying $\epsilon$ produces a
+phase transition.
+
+\solution
+For a two-bond unit cell take even $L$. Define $J_-=1-\epsilon$,
+$J_+=1+\epsilon$, and
+\[
+ T_\pm=\begin{pmatrix}
+      e^{\beta J_\pm}&e^{-\beta J_\pm}\\
+      e^{-\beta J_\pm}&e^{\beta J_\pm}
+    \end{pmatrix},\qquad
+ U=\frac{1}{\sqrt 2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+\keyargument{Both bond matrices are diagonal in the $U$ basis.}
+The columns of $U$ are the same symmetric and antisymmetric spin
+combinations as in \questionref{1}. For either bond they give the eigenvalues
+$2\cosh(\beta J_\pm)$ and $2\sinh(\beta J_\pm)$, respectively.
+The eigenvalues $b_+,b_-$ of $T_-T_+$ are the products in the corresponding
+channels.
+\begin{align*}
+ b_+&=4\cosh(\beta J_-)\cosh(\beta J_+),&
+ b_-&=4\sinh(\beta J_-)\sinh(\beta J_+),\\
+ Z&=\Tr[(T_-T_+)^{L/2}]=b_+^{L/2}+b_-^{L/2}.
+\end{align*}
+Taking a square root in each channel gives $A^2=T_-T_+$.
+\[
+ A=\frac12
+ \begin{pmatrix}
+  \sqrt{b_+}+\sqrt{b_-} & \sqrt{b_+}-\sqrt{b_-}\\
+  \sqrt{b_+}-\sqrt{b_-} & \sqrt{b_+}+\sqrt{b_-}
+ \end{pmatrix}.
+\]
+This representation is real for $|\epsilon|\le1$.
+For $|\epsilon|>1$ the square-root form uses a complex eigenvalue and
+the real two-bond trace remains valid. For odd $L=2m+1$ there is one
+extra odd bond. It is diagonal in the same basis, so
+\[
+ Z=b_+^m\,2\cosh(\beta J_-)+b_-^m\,2\sinh(\beta J_-).
+\]
+
+At finite $T>0$, $b_-/b_+=\tanh(\beta J_-)\tanh(\beta J_+)$ has
+modulus below one. Factoring $b_+^{L/2}$ in $Z$ gives
+\[
+ -\frac{\ln Z}{\beta L}=-\frac{\ln b_+}{2\beta}
+   -\frac{1}{\beta L}\ln\!\left[1+(b_-/b_+)^{L/2}\right].
+\]
+The second term vanishes as even $L$ grows. On the odd subsequence
+the factor $2\cosh(\beta J_-)$ adds a term of order $1/L$ to the
+free energy per site, so both subsequences give the same limit.
+Since $\cosh(\beta J_\pm)>0$ for real $\epsilon$, that limit is
+analytic in $\epsilon$ at finite temperature.
+
+At zero temperature, the preferred product on bond $i$ is
+$s_i s_{i+1}=\operatorname{sgn}(J_i)$ for $J_i\ne0$. On the ring
+the product of all bond products must be one. If the preferred signs
+violate this constraint, reversing the choice on one bond is enough
+to recover it. That costs at most $2\max_i|J_i|$, so the limiting
+ground-state energy per site is $-(|J_-|+|J_+|)/2$ regardless of
+the finite-ring constraint. This has cusps at $|\epsilon|=1$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \foreach \i/\j/\bond in {1/2/{J_-},2/3/{J_+},3/4/{J_-},4/5/{J_+},5/6/{J_-}}
+   \draw[model bond] (\i,0) -- node[below=3pt] {$\bond$} (\j,0);
+ \draw[model bond,dashed] (1,0) to[bend left=27] node[above] {$J_+$} (6,0);
+ \foreach \i in {1,...,6} {
+   \node[model site] at (\i,0) {};
+   \node[above=3pt] at (\i,0) {$s_{\i}$};
+ }
+\end{tikzpicture}
+\captionof{figure}{On an even ring, each two-bond cell contributes the
+same transfer-matrix product $T_-T_+$.}
+\end{modelgraphic}

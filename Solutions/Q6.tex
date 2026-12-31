@@ -1,0 +1,88 @@
+\question{6}{Energy fluctuations across ensembles}
+Let $Q_N(\beta)$ be the canonical partition function and $Z(\beta,\mu)$
+the grand partition function. Define $F=\ln Z$, $\Delta E=E-\langle E\rangle$
+and $\Delta N=N-\langle N\rangle$.
+\begin{enumerate}
+  \item Express $\langle\Delta E\Delta N\rangle$ in derivatives of $F$.
+  \item Test the claimed inequality $\Var_{\rm GCE}(E)\ge
+        \Var_{\rm CE,\,N^*}(E)$ at $N^*=\langle N\rangle_{\rm GCE}$.
+\end{enumerate}
+
+\solution
+\textbf{(a) Mixed derivative.}
+Use $\eta=\beta\mu$ and write $\widetilde F(\beta,\eta)=\ln Z$ in those
+coordinates. Each microstate has unnormalized weight $e^{-\beta E+\eta N}$.
+Differentiating the normalized expectation of $N$ at fixed $\eta$ gives
+\[
+ \partial_\eta\widetilde F=\langle N\rangle,\qquad
+ \left.\partial_\beta\langle N\rangle\right|_\eta
+ =-\langle NE\rangle+\langle N\rangle\langle E\rangle
+ =-\Cov(E,N).
+\]
+The first term comes from differentiating the Boltzmann factor, and
+the second from differentiating the normalization \cite{tong1}.
+In the original variables, $\partial_\eta\widetilde F=F_\mu/\beta$
+and $d\mu/d\beta|_\eta=-\mu/\beta$. Holding $\eta$ fixed, the
+chain rule gives
+\[
+ \left.\partial_\beta\!\left(\frac{F_\mu}{\beta}\right)\right|_\eta
+ =-\frac{F_\mu}{\beta^2}
+   +\frac{1}{\beta}\left(F_{\beta\mu}-\frac{\mu}{\beta}F_{\mu\mu}\right).
+\]
+Taking the negative of this expression yields
+\[
+ \Cov(E,N)=-\frac{F_{\beta\mu}}{\beta}
+           +\frac{F_\mu}{\beta^2}
+           +\frac{\mu F_{\mu\mu}}{\beta^2},
+\]
+where each partial holds the other displayed argument of $F(\beta,\mu)$
+fixed.
+
+\textbf{(b) Comparing the two variances.}
+\keyargument{Conditioning the grand canonical distribution on $N$ gives the canonical
+distribution at that $N$.} In the conditional probability the
+factor $e^{\beta\mu N}$ cancels, leaving $e^{-\beta E}/Q_N$.
+Write $E-\langle E\rangle$ as
+$(E-\mathbb E[E\mid N])+(\mathbb E[E\mid N]-\langle E\rangle)$.
+The cross term has conditional mean zero, so squaring and averaging gives
+\[
+ \Var_{\rm GCE}(E)=
+  \mathbb E_N[\Var(E\mid N)]+\Var_N(\mathbb E[E\mid N]).
+\]
+The first term is a weighted average over sectors.
+\caveat{The proposed pointwise comparison fails in general.}
+
+For example, let sectors $N=0,2$ each have a single state at $E=0$,
+and let $N=1$ have two states with energies $-\epsilon,+\epsilon$.
+At $\mu=0$ and $\beta\epsilon=\ln2$, the three sector weights are
+$1,2+1/2,1$. Dividing by their sum gives probabilities $2/9,5/9,2/9$
+and $\langle N\rangle=1$. In the $N=1$ sector the two energy weights
+normalize to $4/5$ and $1/5$. The conditional mean is $-3\epsilon/5$
+and the conditional second moment is $\epsilon^2$. Hence
+\begin{align*}
+ \Var(E\mid N=1)&=\epsilon^2-\frac{9\epsilon^2}{25}
+                           =\frac{16\epsilon^2}{25},\\
+ \Var_{\rm GCE}(E)
+ &=\frac59\epsilon^2-\left(\frac59\frac{-3\epsilon}{5}\right)^2
+   =\frac{4\epsilon^2}{9}<\Var(E\mid N=1).
+\end{align*}
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \draw[->] (-.85,-.91) -- (-.85,1.2) node[above] {$E$};
+ \foreach \height/\energy in {-.72/{-\epsilon},0/0,.72/{+\epsilon}} {
+   \draw (-.92,\height) -- (-.78,\height);
+   \node[left] at (-.94,\height) {$\energy$};
+ }
+ \foreach \x/\sector/\prob in {0/0/{2/9},1.7/1/{5/9},3.4/2/{2/9}} {
+   \node[below] at (\x,-.9) {$N=\sector$};
+   \node[below] at (\x,-1.32) {$P(N)=\prob$};
+ }
+ \draw[model bond] (-.4,0) -- (.4,0);
+ \draw[model bond,argumentblue] (1.3,-.72) -- (2.1,-.72)
+              (1.3,.72) -- (2.1,.72);
+ \draw[model bond] (3,0) -- (3.8,0);
+\end{tikzpicture}
+\captionof{figure}{Energy levels in the variance counterexample.
+Only the $N=1$ sector has energy fluctuations at fixed particle number.}
+\end{modelgraphic}

@@ -1,0 +1,187 @@
+\question{12}{Mean-field phase diagram of the Blume--Capel model}
+On a periodic chain, $s_i=-1,0,1$ labels a vacancy ($s_i=0$) or a particle
+with spin $\pm1$. The energy is
+\[
+ H=-J\sum_i s_i s_{i+1}+\mu\sum_i s_i^2-h\sum_i s_i .
+\]
+Use uniform mean field to expand the free energy per site to fourth
+order in $m=\langle s_i\rangle$ at $h=0$. Express $a_0,a_2,a_4$ in terms
+of $k=e^{-\beta\mu}$ and $K=\beta J$, and find where $a_4>0$.
+Draw the ordered--disordered boundary in both the $(K,k)$ and $(K,\mu)$
+planes. Identify the small-field term and compare the critical exponents
+$\nu,\beta_{\mathrm{exp}},\gamma,\delta$ with ordinary Ising values.
+
+\solution
+Each site can be vacant or carry either spin orientation, as shown in
+Figure~\ref{fig:blume-capel-states}. For the ferromagnetic chain ($J>0$),
+write each spin as its mean $m$ plus a fluctuation. Then
+\[
+ s_i s_{i+1}=m(s_i+s_{i+1})-m^2+(s_i-m)(s_{i+1}-m).
+\]
+Uniform mean field drops the last term.
+\caveat{There is no small parameter controlling that term in the
+nearest-neighbour chain.} Each spin appears in two bonds, so
+\[
+ H_{\rm MF}=LJm^2+\sum_i[\mu s_i^2-(2Jm+h)s_i].
+\]
+Set $B=2K$ and $\rho_0=2k/(1+2k)$. The single-site weights of the three
+spin values are $1$ for $s=0$ and $k e^{\pm(Bm+\beta h)}$ for $s=\pm1$.
+The constant $LJm^2$ contributes $e^{-LK m^2}$ to the full partition
+function, and the spin sum is the $L$th power of the sum of those
+weights. Thus
+\[
+ \beta f_{\rm MF}(m,h)=\frac{B}{2}m^2
+             -\ln\!\left[1+2k\cosh(Bm+\beta h)\right].
+\]
+At a stationary point,
+\[
+ 0=\frac{1}{B}\,\partial_m(\beta f_{\rm MF})
+   =m-\frac{2k\sinh(Bm+\beta h)}{1+2k\cosh(Bm+\beta h)}.
+\]
+The fraction is the mean spin under the single-site weights.
+The functional form and tricritical construction follow the spin-1
+mean-field treatment in Arovas \cite{arovas}.
+
+\textbf{Landau coefficients.}
+At $h=0$, put $y=Bm$ and factor out $1+2k$ inside the logarithm.
+The remaining factor is $1+\rho_0(\cosh y-1)$, so
+\begin{align*}
+ \ln[1+\rho_0(\cosh y-1)]
+ &=\rho_0\left(\frac{y^2}{2}+\frac{y^4}{24}\right)
+   -\frac12\left(\frac{\rho_0 y^2}{2}\right)^2+O(y^6)\\
+ &=\frac{\rho_0}{2}y^2+\frac{\rho_0(1-3\rho_0)}{24}y^4+O(y^6).
+\end{align*}
+Combining this with $Bm^2/2$ gives
+\[
+ \beta a_0=-\ln(1+2k),\qquad
+ \beta a_2=\frac{B}{2}(1-B\rho_0),\qquad
+ \beta a_4=\frac{B^4}{24}\rho_0(3\rho_0-1).
+\]
+Thus $a_4>0$ for $k>1/4$. The continuous boundary is
+$a_2=0$, or $B\rho_0=1$. Just on the ordered side, minimising
+$a_2m^2+a_4m^4$ gives $m^2=-a_2/(2a_4)$, which tends to zero at
+the boundary. Solving $2K\,2k/(1+2k)=1$ gives
+\[
+ k_c=\frac{1}{2(2K-1)},\qquad
+ \frac{\mu_c}{J}=-\frac{\ln k_c}{K},\qquad \tfrac12<K<\tfrac32 .
+\]
+At $k=1/4$ and $K=3/2$, $a_2$ and $a_4$ vanish. The coefficient
+of $y^6$ in the logarithm is
+$\rho_0/720-\rho_0^2/48+\rho_0^3/24$, which is $-1/3240$ at
+$\rho_0=1/3$. Therefore $\beta a_6=B^6/3240=9/40$ there. This positive
+sextic term gives the mean-field tricritical point. For smaller $k$
+the quartic truncation cannot locate coexistence. Near the tricritical
+point the sextic truncation already shows how the jump arises.
+Writing $x=m_*^2>0$, equal free energies and stationarity require
+\[
+ a_2+a_4x+a_6x^2=0,\qquad a_2+2a_4x+3a_6x^2=0 .
+\]
+Their difference gives $x=-a_4/(2a_6)$ for $a_4<0$ and $a_6>0$.
+Substitution gives $a_2=a_4^2/(4a_6)>0$ at coexistence in this
+truncation. The minimum at $m=0$ remains locally stable while the
+nonzero minimum reaches the same free energy.
+
+\textbf{First-order boundary.}
+\keyargument{At coexistence, the full $f_{\rm MF}$ has stationary minima
+of equal depth at $0$ and $m_*>0$.} At $h=0$, equality of the two
+free energies gives $Bm_*^2/2=\ln[(1+2k\cosh(Bm_*))/(1+2k)]$.
+With $y=Bm_*$ the stationarity and coexistence equations are
+\[
+ m_* = \frac{2k\sinh y}{1+2k\cosh y},\qquad
+ \frac{ym_*}{2}=\ln\frac{1+2k\cosh y}{1+2k},\qquad K=\frac{y}{2m_*}.
+\]
+For the full mean-field free energy, put $D=\cosh y-1$ and
+$u=2kD/(1+2k)$. The logarithm is $\ln(1+u)$ and the stationary
+magnetization is $m_*=(\sinh y/D)u/(1+u)$. For each $y>0$, the
+nonzero coexistence point thus follows from the scalar equation
+\[
+ \frac{(1+u)\ln(1+u)}{u}=\frac{y\sinh y}{2D},
+ \qquad k=\frac{u}{2(D-u)},\qquad 0<u<D .
+\]
+The left side increases with $u$ because its derivative is
+$[u-\ln(1+u)]/u^2>0$. Its lower limit is one, while the right side
+is $(y/2)\coth(y/2)>1$ for $y>0$. At $u=D$ the left side exceeds
+the right side. This last inequality
+is equivalent to $\ln\cosh y>(y/2)\tanh y$, which follows by
+differentiating both sides and using $\sinh y\cosh y>y$ for $y>0$.
+Recover $m_*$ and $K=y/(2m_*)$ from the root. The second plot uses
+$\mu/J=-\ln k/K$ at fixed $J$.
+
+To identify the stable branches, write
+$B_1(y)=2k\sinh y/(1+2k\cosh y)$. Stationary points with $m>0$
+satisfy $B_1(y)/y=1/B$. The second derivative of $B_1$ has the
+sign of $1-2k\cosh y-8k^2$ for $y>0$. For $k\ge1/4$ the
+curve $B_1(y)$ is concave, so $B_1(y)/y$ decreases from $\rho_0$
+to zero and the ordered branch emerges continuously at $B\rho_0=1$.
+For $k<1/4$, $B_1''$ changes sign once from positive to negative.
+The numerator of $(B_1/y)'$ is $yB_1'-B_1$, whose derivative is
+$yB_1''$. It grows from zero and then decreases to $-1$. Thus
+$B_1/y$ has one maximum. For two positive stationary roots,
+$\partial_m f_{\rm MF}$ has the sign of $1/B-B_1/y$ for $m>0$.
+It changes from positive to negative at the smaller root and
+from negative to positive at the larger one, so the latter is
+the ordered minimum.
+
+\begin{modelgraphic}
+% The dashed points sample the coexistence equations with y = B m_*.
+\begin{tikzpicture}
+\begin{axis}[report plot,xlabel={$K$},ylabel={$k$},xmin=.45,xmax=4.25,
+ ymin=0,ymax=1.05,xtick={.5,1.5,2.5,3.5},ytick={0,.25,.5,1}]
+ \addplot[thick,domain=.738:1.5] {1/(2*(2*x-1))};
+ \addplot[thick,dashed] coordinates {
+  (1.5,.25) (1.53709,.24086) (1.60113,.22569)
+  (1.69323,.20529) (1.74868,.19380) (1.87611,.16958)
+  (2.02283,.14526) (2.36275,.10139) (2.74980,.06750)
+  (3.17069,.04357) (3.61575,.02757) (4.07794,.01722) (4.55213,.01065)};
+ \addplot[only marks,mark=*,mark size=2pt] coordinates {(1.5,.25)};
+ \node[font=\footnotesize] at (axis cs:2.55,.67) {Ordered};
+ \node[font=\footnotesize,anchor=west] at (axis cs:.51,.10) {Disordered};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[report plot,xlabel={$K$},ylabel={$\mu/J$},xmin=.45,xmax=4.25,
+ ymin=-1.15,ymax=1.45,xtick={.5,1.5,2.5,3.5},ytick={-1,0,.5,1}]
+ \addplot[thick,domain=.62:1.5] {ln(2*(2*x-1))/x};
+ \addplot[thick,dashed] coordinates {
+  (1.5,.92420) (1.53709,.92613) (1.60113,.92970)
+  (1.69323,.93510) (1.74868,.93839) (1.87611,.94579)
+  (2.02283,.95371) (2.36275,.96868) (2.74980,.98032)
+  (3.17069,.98820) (3.61575,.99313) (4.07794,.99607) (4.55213,.99777)};
+ \addplot[only marks,mark=*,mark size=2pt] coordinates {(1.5,.92420)};
+ \node[font=\footnotesize] at (axis cs:2.75,.38) {Ordered};
+ \node[font=\footnotesize] at (axis cs:2.7,1.24) {Disordered};
+\end{axis}
+\end{tikzpicture}
+
+\captionof{figure}{Mean-field phase boundaries. Solid curves are continuous
+boundaries, dashed curves are first-order boundaries, and dots mark the
+tricritical point.}
+\end{modelgraphic}
+
+\textbf{Small field and exponents.}
+The quadratic term in the logarithm is
+$\rho_0(Bm+\beta h)^2/2$. Its cross term contributes $-B\rho_0 hm$
+to $f_{\rm MF}$, which equals $-hm$ when $B\rho_0=1$.
+Let $a_{2p}>0$ be the leading stabilizing coefficient, with $p=2$
+on the ordinary critical line and $p=3$ on the tricritical path
+at vanishing quartic scaling field. The leading stationarity
+equation is
+\[
+ 2a_2 m+2p a_{2p}m^{2p-1}=B\rho_0 h.
+\]
+If $a_2$ varies linearly with the thermal distance from criticality,
+then at $h=0$ on the ordered side,
+$m^{2p-2}=-a_2/(p a_{2p})$, giving $\beta_{\rm exp}=1/(2p-2)$.
+On the disordered side the linear response is
+$\partial_h m|_{h=0}=B\rho_0/(2a_2)$, giving $\gamma=1$.
+At $a_2=0$, the stationarity equation gives $m\propto h^{1/(2p-1)}$,
+so $\delta=2p-1$. These are $(1/2,1,3)$ for the ordinary transition
+and $(1/4,1,5)$ at tricriticality.
+Adding a gradient term $\kappa|\nabla m|^2/2$ with $\kappa>0$ to the
+local free energy gives a Gaussian inverse propagator proportional to
+$2a_2+\kappa q^2$ on the disordered side. Thus
+$\xi=\sqrt{\kappa/(2a_2)}$ and $\nu=1/2$ in both cases
+\cite{tong5,arovas}. The exact chain in \questionref{13} has a simple dominant
+eigenvalue at every finite positive $T$, so these finite-temperature
+singularities belong to the mean-field approximation.

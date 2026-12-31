@@ -1,0 +1,54 @@
+\question{11}{Sums of exponential and gamma variables}
+For integers $n\ge0$, let $F_n(x)=x^n e^{-x}/n!$ for $x>0$ and zero
+otherwise.
+\begin{enumerate}
+  \item Show that the sum of independent variables with densities $F_k$
+        and $F_m$ has density $F_{k+m+1}$.
+  \item Find the density of the sum of three independent unit-rate
+        exponential variables.
+\end{enumerate}
+
+\solution
+Set $J_n=\int_0^\infty x^n e^{-x}\,dx$. Integration by parts gives
+$J_n=nJ_{n-1}$ for $n\ge1$, since the endpoint term vanishes.
+With $J_0=1$, this gives $J_n=n!$ and normalizes $F_n$.
+\keyargument{Independence gives a convolution.}
+For $z>0$, setting $t=x/z$ yields
+\begin{align*}
+ p_Z(z)
+ &=\int_0^z F_k(x)F_m(z-x)\,dx\\
+ &=\frac{e^{-z}}{k!m!}\int_0^z x^k(z-x)^m\,dx\\
+ &=\frac{z^{k+m+1}e^{-z}}{k!m!}\int_0^1t^k(1-t)^m\,dt
+  =\frac{z^{k+m+1}e^{-z}}{(k+m+1)!}.
+\end{align*}
+The last equality is Euler's beta integral \cite{dlmfbeta}.
+Integration by parts gives a direct check for integer powers.
+If $B_{k,m}=\int_0^1t^k(1-t)^m\,dt$, then
+$B_{k,m}=mB_{k+1,m-1}/(k+1)$ for $m>0$. Iterating down to
+$B_{k+m,0}=1/(k+m+1)$ gives $B_{k,m}=k!m!/(k+m+1)!$.
+
+Each exponential has density $F_0$. The first two sum to a variable
+with density $F_1(u)=ue^{-u}$ for $u>0$, which remains independent
+of the third. For $z>0$ their convolution is
+\[
+ \int_0^z ue^{-u}e^{-(z-u)}\,du
+ = e^{-z}\int_0^z u\,du = \frac{z^2e^{-z}}2=F_2(z).
+\]
+Both sums have zero density for $z\le0$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{axis}[report plot,width=.64\linewidth,xlabel={$z$},ylabel={Probability density},
+  xmin=0,xmax=8,ymin=0,ymax=1.05,domain=0:8,
+  legend pos=north east,legend style={draw=none,font=\footnotesize}]
+  \addplot[thick,densely dotted] {exp(-x)};
+  \addlegendentry{$F_0$}
+  \addplot[thick,dashed] {x*exp(-x)};
+  \addlegendentry{$F_1$}
+  \addplot[thick] {x^2*exp(-x)/2};
+  \addlegendentry{$F_2$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Densities for one, two, and three independent
+unit-rate exponential variables summed together.}
+\end{modelgraphic}

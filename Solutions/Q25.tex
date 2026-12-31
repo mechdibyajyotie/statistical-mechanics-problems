@@ -1,0 +1,55 @@
+\question{25}{A particle in a linear lattice potential}
+A charged particle occupies one site $i=1,\ldots,L$ of an open chain
+and has no kinetic energy. For the stated potential $V(i)=-\mathcal E i$,
+find the canonical mean and variance of the energy as $L\to\infty$.
+
+\solution
+Write $E_i=\Delta i$, where $\Delta=-\mathcal E$ is the signed energy
+step per site. Take $T>0$. \keyargument{For $\Delta>0$ the infinite-chain
+Boltzmann sum converges.} Write $q=e^{-\beta\Delta}$ and
+$Z_L=\sum_{i=1}^L q^i=q(1-q^L)/(1-q)$. Since
+$\partial_\beta q=-\Delta q$, differentiating the full finite sum gives
+\begin{align*}
+ \langle E\rangle_L &=-\partial_\beta[\ln q+\ln(1-q^L)-\ln(1-q)]
+   =\frac{\Delta}{1-q}-\frac{L\Delta q^L}{1-q^L},\\
+ \Var_L(E) &=-\partial_\beta\langle E\rangle_L
+   =\frac{\Delta^2q}{(1-q)^2}
+    -\frac{L^2\Delta^2q^L}{(1-q^L)^2}.
+\end{align*}
+At fixed $T>0$, the factors $Lq^L$ and $L^2q^L$ vanish as
+$L\to\infty$. The limiting mean and variance are the first terms
+in the two lines above.
+
+For $\mathcal E=b>0$, the stated potential decreases along the chain.
+Set $j=L-i$ and $q=e^{-\beta b}$. Then $E=-bL+bj$, and the weight
+$e^{\beta bL}q^j$ has a common factor that cancels. The finite-chain
+distribution is $P_L(j)=(1-q)q^j/(1-q^L)$ for $0\le j<L$.
+The variable $j+1$ has the same distribution as $i$ in the
+increasing-energy case with $\Delta=b$. Since
+$E=-b(L+1)+b(j+1)$, the constant shift changes the mean by
+$-b(L+1)$ and leaves the variance of $b(j+1)$ intact. Taking the
+limit of the preceding finite-$L$ formulas gives
+\[
+ \langle E\rangle=-bL+\frac{bq}{1-q}+o(1),\qquad
+ \Var(E)\longrightarrow\frac{b^2q}{(1-q)^2}.
+\]
+\caveat{The unshifted mean diverges to $-\infty$ and the infinite-chain
+canonical sum diverges.} For $\mathcal E=0$, all finite-chain energies
+are zero and there is no normalizable uniform site distribution on the
+infinite chain.
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{axis}[report plot,width=.61\linewidth,xlabel={Site $i$},
+  ylabel={$E_i/|\Delta|$},xmin=.7,xmax=6.4,ymin=-6.7,ymax=6.7,
+  xtick={1,2,3,4,5,6},ytick={-6,0,6},domain=1:6,
+  legend pos=north west,legend style={draw=none,font=\footnotesize}]
+  \addplot[thick,mark=*,samples=6] {x};
+  \addlegendentry{$\Delta>0$}
+  \addplot[thick,dashed,mark=square*,samples=6] {-x};
+  \addlegendentry{$\Delta<0$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Site energies for an illustrative six-site chain.
+The lowest-energy end is $i=1$ for positive slope and $i=L$ for negative slope.}
+\end{modelgraphic}

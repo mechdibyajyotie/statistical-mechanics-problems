@@ -1,0 +1,89 @@
+\question{21}{Two-variable scaling near criticality}
+Let $\phi(\epsilon,h)=\int_0^\infty q(x,\epsilon,h)\,dx$, with
+$q=x^{-a}g(u,v)$, $u=\epsilon/x^b$ and $v=h/x^c$. In the $h\to0$ sector
+with $\epsilon>0$, suppose $g(u,v)=u^{-m}f(u/v^n)$, with $f(z)$ approaching
+a positive constant at small $z$ and $f(z)\sim z^s$ at large $z$.
+In the $\epsilon\to0$ sector with $h>0$, a separate form
+$g(u,v)=v^{-m'}\widetilde f(v/u^{n'})$ is proposed.
+Can $s,m,n$ be inferred from
+$\phi(\epsilon,0)\sim\epsilon^{\beta_{\rm exp}}$ and
+$\phi(0,h)\sim h^{1/\delta_{\rm exp}}$?
+
+\solution
+Suppose $b,c\ne0$ and both rescaled integrals on the axes converge
+to finite, nonzero amplitudes. Take the leading scaling form to
+approach the given power law on each axis. Substituting
+$x=\epsilon^{1/b}y$ sends the two arguments
+of $g$ to $y^{-b}$ and $(h/\epsilon^{c/b})y^{-c}$, while
+$x^{-a}\,dx=\epsilon^{(1-a)/b}y^{-a}\,dy$. Thus
+\[
+ \phi(\epsilon,h)=\epsilon^{(1-a)/b}\,
+        \Phi(h/\epsilon^{c/b}),\qquad
+ \Phi(w)=\int_0^\infty y^{-a}g(y^{-b},w y^{-c})\,dy .
+\]
+On the field axis, substituting $x=h^{1/c}y$ instead gives
+\[
+ \phi(0,h)=h^{(1-a)/c}\int_0^\infty y^{-a}g(0,y^{-c})\,dy.
+\]
+The two nonzero amplitudes are constant, so matching powers gives
+$(1-a)/b=\beta_{\rm exp}$ and $(1-a)/c=1/\delta_{\rm exp}$.
+Taking their ratio yields
+\keyargument{$c/b=\beta_{\rm exp}\delta_{\rm exp}$.}
+Rescaling by $x=h^{1/c}y$ off the field axis gives the equivalent
+form below. Matching to the field axis fixes the finite value at
+$z=0$. Matching to the thermal axis uses
+$\epsilon^{\beta_{\rm exp}}=h^{1/\delta_{\rm exp}}z^{\beta_{\rm exp}}$.
+\[
+ \phi(\epsilon,h)=h^{1/\delta_{\rm exp}}
+   \Psi\!\left(\frac{\epsilon}{h^{1/(\beta_{\rm exp}\delta_{\rm exp})}}\right),
+ \quad
+ \Psi(0)>0,\qquad \Psi(z)\sim C z^{\beta_{\rm exp}}\quad(z\to\infty),
+\]
+where $C>0$ is the axis amplitude.
+
+The two measured powers come from the integral over $x$. To see
+what more would be needed, try extending the first sector form
+$g(u,v)=u^{-m}f(u/v^n)$ to the \emph{whole} integral at
+$\epsilon,h>0$. Set $d=b-cn$, $p=1-a+bm$, and
+$R=\epsilon/h^n$. Substitution gives
+\[
+ \phi(\epsilon,h)=\epsilon^{-m}
+      \int_0^\infty x^{p-1} f(Rx^{-d})\,dx .
+\]
+For $d\ne0$, changing variables to $z=Rx^{-d}$ gives
+\[
+ \phi(\epsilon,h)=\frac{\epsilon^{-m}R^{p/d}}{|d|}
+           \int_0^\infty z^{-1-p/d}f(z)\,dz .
+\]
+The constant small-$z$ limit of $f$ requires $p/d<0$ for convergence
+at zero. The large-$z$ power requires $s<p/d$ for convergence at
+infinity. In particular, the exponent of $h$ in the prefactor is
+$-np/d$. For $n>0$ the resulting contribution vanishes as $h\to0$
+at fixed $\epsilon>0$. For $n<0$, it diverges if its amplitude is
+nonzero. Setting $p=0$ to remove that field power instead makes
+the integral divergent at small $z$. For $d=0$, $f(R)$ is constant
+in $x$ and the remaining pure power cannot converge at both ends.
+If $n=0$, the first sector form has no field dependence and gives
+no relation to the field-axis power.
+
+The attempted extension shows why the sector form alone cannot
+supply both finite, nonzero axis limits. \caveat{Finding $s,m,n$
+would require additional information about the $x$ range where each
+form applies and how the two forms join.}
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{loglogaxis}[report plot,width=.64\linewidth,
+  xlabel={$z=\epsilon/h^{1/(\beta_{\rm exp}\delta_{\rm exp})}$},
+  ylabel={$\Psi(z)$},xmin=.01,xmax=100,ymin=.7,ymax=14,
+  legend pos=north west,legend style={draw=none,font=\footnotesize}]
+  \addplot[thick,domain=.01:.32] {1};
+  \addlegendentry{Field-axis limit}
+  \addplot[thick,dashed,domain=3:100] {sqrt(x)};
+  \addlegendentry{Thermal-axis power}
+ \end{loglogaxis}
+\end{tikzpicture}
+\captionof{figure}{The two asymptotes of the integrated scaling
+function, illustrated with unit amplitudes and $\beta_{\rm exp}=1/2$.
+The crossover between them depends on the kernel.}
+\end{modelgraphic}

@@ -1,0 +1,58 @@
+\question{3}{Entropy of crystal defects}
+A crystal has $N$ atoms and $M$ defects. In the motivating picture the
+displaced atoms sit at the surface. A defect costs energy $\epsilon>0$
+relative to a regular site. Find $S$ and write its leading large-$N$ form
+as $S=Nf(q)$, with $q=M\epsilon/N$ the energy per atom.
+
+\solution
+I count each choice of defective sites as one microstate and give every
+defect the same energy cost $\epsilon$.
+\caveat{An explicit surface multiplicity or a defect interaction would change the count.}
+At fixed $M$, choose which $M$ sites are defective. The $M!$ orders
+of selecting the same sites give a single pattern, so
+\[
+ \Omega=\frac{N(N-1)\cdots(N-M+1)}{M!}=\binom{N}{M},
+ \qquad S=k_B[\ln N!-\ln M!-\ln(N-M)!].
+\]
+For large $N$ at fixed $p=M/N=q/\epsilon$ in $(0,1)$, we can use
+Stirling's formula. The linear terms cancel, leaving
+\begin{align*}
+ \frac{S}{k_B}
+ &=N\ln N-M\ln M-(N-M)\ln(N-M)+O(\ln N)\\
+ &=-N[p\ln p+(1-p)\ln(1-p)]+O(\ln N).
+\end{align*}
+Replacing $p$ by $q/\epsilon$ gives
+\[
+ S=Nf(q)+O(k_B\ln N),\qquad
+ f(q)=-k_B\left[\frac{q}{\epsilon}\ln\frac{q}{\epsilon}
+   +\left(1-\frac{q}{\epsilon}\right)\ln\left(1-\frac{q}{\epsilon}\right)\right].
+\]
+At $M=0$ and $M=N$ there is exactly one pattern and $S=0$.
+For fixed $p$ strictly between zero and one, keeping the
+$\tfrac12\ln(2\pi n)$ terms in the three Stirling expansions gives
+\[
+ S=Nf(q)-\frac{k_B}{2}\ln[2\pi Np(1-p)]+O(k_B/N).
+\]
+The logarithmic correction is subextensive because its ratio to $N$
+tends to zero. The endpoint counts above apply directly at $p=0,1$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center)]
+ \draw (0,0) grid[step=.55] (3.3,.55);
+ \foreach \position/\state in {.275/{0},.825/{1},1.375/{0},1.925/{0},2.475/{1},3.025/{0}}
+   \node at (\position,.275) {$\state$};
+ \node[above=3pt] at (1.65,.55) {One pattern with $N=6$, $M=2$};
+ \node[below=3pt] at (1.65,0) {$1$ denotes a defective site};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+ \begin{axis}[report plot,xlabel={$p=M/N$},ylabel={$S/(Nk_B)$},
+  xmin=0,xmax=1,ymin=0,ymax=.78,xtick={0,.5,1},ytick={0,.693147},
+  yticklabels={$0$,$\ln 2$}]
+  \addplot[thick,domain=.002:.998] {-x*ln(x)-(1-x)*ln(1-x)};
+  \addplot[only marks,mark=*] coordinates {(0,0) (.5,.693147) (1,0)};
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Binary defect patterns and the leading large-$N$
+entropy per site. The number of patterns peaks near half occupancy.}
+\end{modelgraphic}

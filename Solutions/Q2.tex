@@ -1,0 +1,73 @@
+\question{2}{A spin chain with bond occupations}
+On a periodic chain, $\sigma_i=\pm1$ and $n_i=0,1,2,\ldots$ with
+\[
+ H=-J\sum_i n_i\sigma_i\sigma_{i+1}-\mu\sum_i n_i-h\sum_i\sigma_i .
+\]
+Find $M$ such that $Z=\Tr(M^L)$, first with unbounded $n_i$ and then with
+$n_i=0,1$.
+
+\solution
+\keyargument{Split the field energy equally between adjacent bonds and sum each
+$n_i$ at fixed endpoint spins $s,s'$.} The term in the exponent on
+bond $i$ is
+$\beta n_i(\mu+J\sigma_i\sigma_{i+1})
++\beta h(\sigma_i+\sigma_{i+1})/2$.
+On closing the ring each site appears twice in the field sum, so
+these terms reproduce the full exponent. The $n_i$ sums are then
+independent. With $w_{\mathcal N}(u)=\sum_{n\in\mathcal N}e^{\beta un}$
+for the allowed occupation set $\mathcal N$,
+\[
+ M_{ss'}=e^{\beta h(s+s')/2}w_{\mathcal N}(\mu+Jss'),\qquad
+ M=\begin{pmatrix}
+  e^{\beta h}w_{\mathcal N}(\mu+J)&w_{\mathcal N}(\mu-J)\\
+  w_{\mathcal N}(\mu-J)&e^{-\beta h}w_{\mathcal N}(\mu+J)
+ \end{pmatrix}.
+\]
+The sum over $\sigma_2,\ldots,\sigma_L$ gives
+$(M^L)_{\sigma_1,\sigma_1}$ for fixed $\sigma_1$. Summing the two
+possible values of $\sigma_1$ gives $\Tr(M^L)$.
+
+For unbounded occupation, the partial sum through $n=N$ is
+$(1-e^{(N+1)\beta u})/(1-e^{\beta u})$ when $u\ne0$.
+It converges to $1/(1-e^{\beta u})$ when $u<0$. When $u\ge0$,
+the summands stay at or above one. Hence
+\[
+ M_{\infty}=
+ \begin{pmatrix}
+ \dfrac{e^{\beta h}}{1-e^{\beta(\mu+J)}}&
+ \dfrac{1}{1-e^{\beta(\mu-J)}}\\[.4em]
+ \dfrac{1}{1-e^{\beta(\mu-J)}}&
+ \dfrac{e^{-\beta h}}{1-e^{\beta(\mu+J)}}
+ \end{pmatrix}.
+\]
+At $T>0$ and $L\ge2$, both parallel and antiparallel bonds are
+accessible, so both $\mu+J$ and $\mu-J$ must be negative.
+\caveat{Thus $Z$ is finite precisely when $\mu<-|J|$.}
+For the degenerate $L=1$ ring only parallel bonds enter the spin
+sum. It is then $2\cosh(\beta h)/(1-e^{\beta(\mu+J)})$ when
+$\mu+J<0$ and diverges otherwise.
+
+For $n_i=0,1$, the empty bond contributes one and the occupied bond
+contributes $e^{\beta u}$. This gives
+\[
+ M_{\{0,1\}}=
+ \begin{pmatrix}
+ e^{\beta h}(1+e^{\beta(\mu+J)}) & 1+e^{\beta(\mu-J)}\\
+ 1+e^{\beta(\mu-J)} & e^{-\beta h}(1+e^{\beta(\mu+J)})
+ \end{pmatrix}.
+\]
+All entries are finite at finite $T>0$, $J$, $h$, and $\mu$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \draw[model bond] (-1.1,0) -- (5.1,0);
+ \draw[argumentblue,model bond] (0,0) -- node[above=5pt] {Bond occupation $n_i$} (4,0);
+ \node[model pin,minimum size=20pt] at (0,0) {$\sigma_i$};
+ \node[model pin,minimum size=20pt] at (4,0) {$\sigma_{i+1}$};
+ \node[below=10pt,align=center] at (0,0) {Field term\\$-h\sigma_i/2$};
+ \node[below=10pt,align=center] at (4,0) {Field term\\$-h\sigma_{i+1}/2$};
+\end{tikzpicture}
+\captionof{figure}{A bond carries its own occupation variable and half of
+each endpoint's field term. The transfer matrix sums over $n_i$ with
+the two spins fixed.}
+\end{modelgraphic}

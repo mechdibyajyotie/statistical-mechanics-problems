@@ -1,0 +1,70 @@
+\question{15}{Midpoint magnetization between two pinned spins}
+In a periodic Ising chain of length $L$ with
+$H=-J\sum_i s_i s_{i+1}$, the spins at $k$ and $k+2r$ are pinned to
+$+1$, with $r<L/4$. How does $m_{k+r}$ vary with temperature?
+
+\solution
+The two pins split the ring into an arc of length $2r$ and a complementary
+arc of length $L-2r$. With the midpoint set to $s$, the shorter arc
+has weight $(T^r)_{+s}(T^r)_{s+}$. Summing over $s$ joins the two
+segments to give $(T^{2r})_{++}$. The partition function of the doubly
+pinned ring is $(T^{2r})_{++}(T^{L-2r})_{++}$.
+\keyargument{The second factor is common to both values of $s$ and
+cancels from the midpoint probability.} From the matrix powers
+in \questionref{7}, the remaining probabilities are proportional to
+$(1+s\,t^r)^2$, where $t=\tanh(\beta J)$. Their difference is
+\[
+ m_{k+r}=\frac{(T^r)_{++}^2-(T^r)_{+-}^2}
+                  {(T^{2r})_{++}}
+        =\frac{(1+t^r)^2-(1-t^r)^2}{(1+t^r)^2+(1-t^r)^2}
+        =\frac{2t^r}{1+t^{2r}}.
+\]
+For the ferromagnet $J>0$ and $r\ge1$, $t$ decreases from one to zero
+as $T$ increases because $dt/dT=-(\beta J/T)(1-t^2)$. With $u=t^r$,
+$d[2u/(1+u^2)]/du=2(1-u^2)/(1+u^2)^2$ is positive on $0<u<1$,
+so $m_{k+r}$ decreases from one to zero. The leading limits at fixed
+$r\ge1$ follow from $t\simeq\beta J$ at high temperature and
+$t=1-2e^{-2\beta J}+O(e^{-4\beta J})$ at low temperature. Substituting gives
+\[
+ m_{k+r}\sim 2(\beta J)^r \quad (T\to\infty),\qquad
+ 1-m_{k+r}=\frac{(1-t^r)^2}{1+t^{2r}}
+   \sim 2r^2e^{-4\beta J}\quad (T\to0).
+\]
+For $J<0$, the sign is $(-1)^r$ and the magnitude follows the same
+curve with $|J|$. At $J=0$ an unpinned midpoint has zero mean spin.
+If $r=0$, the midpoint itself is pinned and its mean is one.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram,baseline=(current bounding box.center)]
+ \draw[model bond,argumentblue] (0,0) -- (4,0);
+ \draw[model bond,dashed] (0,-.08) .. controls (.2,-.98) and (3.8,-.98) ..
+  node[midway,below] {$L-2r$ bonds} (4,-.08);
+ \foreach \x in {1,3} \node[model site] at (\x,0) {};
+ \node[model filled] at (2,0) {};
+ \node[model pin] at (0,0) {$+$};
+ \node[model pin] at (4,0) {$+$};
+ \node[above=9pt] at (0,0) {$k$};
+ \node[above=9pt] at (4,0) {$k+2r$};
+ \node[above=5pt] at (2,0) {$k+r$};
+ \node[below=4pt] at (1,0) {$r$ bonds};
+ \node[below=4pt] at (3,0) {$r$ bonds};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+ \pgfmathdeclarefunction{isingbase}{1}{%
+   \pgfmathparse{(1-exp(-2/#1))/(1+exp(-2/#1))}}
+ \begin{axis}[report plot,xlabel={$k_BT/J$},ylabel={$m_{k+r}$},
+  xmin=0,xmax=4.5,ymin=0,ymax=1.05,domain=.2:4.5,
+  legend pos=north east,legend style={draw=none,font=\footnotesize}]
+  \addplot[thick] {2*isingbase(x)/(1+isingbase(x)^2)};
+  \addlegendentry{$r=1$}
+  \addplot[thick,dashed] {2*isingbase(x)^3/(1+isingbase(x)^6)};
+  \addlegendentry{$r=3$}
+  \addplot[thick,densely dotted] {2*isingbase(x)^5/(1+isingbase(x)^10)};
+  \addlegendentry{$r=5$}
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The complementary arc contributes the same weight
+for either midpoint spin. At fixed positive temperature, the midpoint
+magnetization is smaller when the pins are farther apart.}
+\end{modelgraphic}

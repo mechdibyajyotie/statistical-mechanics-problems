@@ -1,0 +1,76 @@
+\question{9}{Distinguishability, entropy, and temperature}
+A one-dimensional lattice of $L$ sites contains $N$ distinguishable,
+noninteracting particles, each localized on one site, with total energy
+$E=N\epsilon$. Count the microstates, find $S(E)$, and test the proposed
+form $S=Lf(\rho)$ for $\rho=N/L$. Evaluate the formal temperature defined
+by $1/T_{\mathrm{eff}}=\partial S/\partial E$ and explain whether it can
+be negative.
+
+\solution
+I take $\epsilon>0$ and count each assignment of particle labels to sites
+as a microstate. With single occupancy the first particle has
+$L$ choices, the second $L-1$, and particle $N$ has $L-N+1$.
+The product gives
+\[
+ \Omega(E)=\frac{L!}{(L-E/\epsilon)!},\qquad
+ S(E)=k_B\ln\frac{L!}{(L-E/\epsilon)!},
+ \qquad E/\epsilon\in\{0,\ldots,L\}.
+\]
+If multiple occupancy is allowed, the $N$ labels choose sites independently
+and $\Omega=L^N$, so $S=k_B(E/\epsilon)\ln L$.
+
+To see how the entropy grows with $L$, apply Stirling's formula at
+fixed density $0<\rho<1$. For single occupancy this gives
+\begin{align*}
+ \frac{S}{k_B}
+ &=L\ln L-(L-N)\ln(L-N)-N+O(\ln L),\\
+ \frac{S}{k_BL}
+ &=\rho\ln L-(1-\rho)\ln(1-\rho)-\rho
+                  +O\!\left(\frac{\ln L}{L}\right).
+\end{align*}
+\caveat{Both distinguishable counts retain a $\rho\ln L$ term, so the proposed
+density-only $f(\rho)$ fails.}
+
+\caveat{There is only one energy at fixed $N$ and $L$, so the
+microcanonical temperature derivative is undefined} \cite{tong1}.
+We can still calculate a formal slope by comparing different values of $N$.
+For single occupancy,
+$\Omega_{N+1}/\Omega_N=L-N$, so the forward difference is
+$k_B\ln(L-N)/\epsilon\ge0$ for $N<L$. In the Stirling regime
+this gives $T_{\mathrm{eff}}\simeq\epsilon/[k_B\ln(L-E/\epsilon)]$.
+With multiple occupancy the slope is $k_B\ln L/\epsilon$, giving
+$T_{\mathrm{eff}}=\epsilon/(k_B\ln L)$ for $L>1$. Adding a distinguishable
+particle never decreases the number of assignments.
+
+If one instead counts only hard-core occupation patterns,
+$\Omega=\binom{L}{N}$, which divides the distinguishable count by
+$N!$. Its leading entropy is the binary form from \questionref{3} with
+$p=\rho$. At finite $L$, the exact ratio of consecutive counts is
+$\binom{L}{N+1}/\binom{L}{N}=(L-N)/(N+1)$ for $N<L$. The forward
+slope is therefore negative when $N>(L-1)/2$. In the large-$L$
+limit, treating $\rho$ as continuous and using $E=\epsilon L\rho$ gives
+\[
+ \frac{1}{T_{\mathrm{eff}}}\simeq\frac{f'(\rho)}{\epsilon}
+ =\frac{k_B}{\epsilon}\ln\frac{1-\rho}{\rho}.
+\]
+With the standard thermodynamic sign this slope is negative above
+$E=L\epsilon/2$, where the occupation count decreases.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \foreach \offset in {0,3.9} {
+   \begin{scope}[xshift=\offset cm]
+     \fill[argumentblue!14] (0,0) rectangle (.56,.56);
+     \fill[argumentblue!14] (1.12,0) rectangle (1.68,.56);
+     \draw (0,0) grid[step=.56] (2.24,.56);
+   \end{scope}
+ }
+ \node at (.28,.28) {A};
+ \node at (1.4,.28) {B};
+ \node at (4.18,.28) {B};
+ \node at (5.3,.28) {A};
+ \draw[<->,thick] (2.42,.28) -- (3.72,.28);
+\end{tikzpicture}
+\captionof{figure}{Exchanging distinguishable particles A and B produces
+a second assignment with the same occupied sites and the same energy.}
+\end{modelgraphic}

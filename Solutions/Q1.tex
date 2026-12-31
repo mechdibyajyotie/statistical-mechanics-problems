@@ -1,0 +1,62 @@
+\question{1}{Binary alloy and the Ising transfer matrix}
+Each site $i$ of a periodic wire of $L$ sites contains Cu or Zn, with
+\[
+ H=-\sum_{i=1}^L[\delta_{s_i,s_{i+1}}
+                   +\delta_{s_{i+1},s_{i+2}}-1].
+\]
+Find the canonical partition function and the temperature dependence of the
+Cu-to-Zn ratio.
+
+\solution
+\textbf{Hamiltonian and partition function.}
+Write $\sigma_i=+1$ for Cu and $-1$ for Zn. \keyargument{The two sums of Kronecker
+deltas coincide by periodicity.} Since
+$2\delta_{s_i,s_{i+1}}-1=\sigma_i\sigma_{i+1}$, the Hamiltonian is
+$H=-\sum_i\sigma_i\sigma_{i+1}$, in the question's energy units.
+
+\textbf{Transfer matrix and diagonalization.}
+The \hyperref[sec:transfer-matrix]{transfer-matrix prerequisite} gives
+the zero-field Ising matrix. Here the coupling is one in the question's
+energy units, so
+\[
+ T_{\sigma,\sigma'}=e^{\beta\sigma\sigma'},\qquad
+ T=\begin{pmatrix}e^\beta&e^{-\beta}\\e^{-\beta}&e^\beta\end{pmatrix},
+ \qquad \lambda_+=2\cosh\beta,\quad\lambda_-=2\sinh\beta .
+\]
+The symmetric vector $(1,1)^{\mathsf T}/\sqrt2$ picks up the sum of the
+two entries in each row. The antisymmetric vector
+$(1,-1)^{\mathsf T}/\sqrt2$ picks up their difference, which gives
+the two eigenvalues above. With $\sigma_{L+1}=\sigma_1$,
+\begin{align*}
+ Z
+ &=\sum_{\sigma_1,\ldots,\sigma_L}
+       T_{\sigma_1,\sigma_2}\cdots T_{\sigma_L,\sigma_1}
+   =\sum_{\sigma_1}(T^L)_{\sigma_1,\sigma_1}\\
+ &=\Tr(T^L)=\lambda_+^L+\lambda_-^L
+   =(2\cosh\beta)^L+(2\sinh\beta)^L .
+\end{align*}
+
+\textbf{Composition.}
+The sum over all species assignments allows the composition to fluctuate.
+Global exchange of Cu and Zn preserves every Boltzmann weight. It sends
+$N_{\rm Cu}-N_{\rm Zn}=\sum_i\sigma_i$ to its negative, so its mean is
+zero. Since $N_{\rm Cu}+N_{\rm Zn}=L$ in every configuration,
+both mean counts are $L/2$ and their ratio is $1$ at all temperatures.
+A fixed-composition
+wire would use a restricted partition sum, and its ratio would be set
+by the imposed particle numbers.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \draw[model bond,dashed] (0,.27) to[bend left=26] (5,.27);
+ \draw[model bond] (0,0) -- (5,0);
+ \foreach \position/\species/\spin in {0/Cu/{+1},1/Cu/{+1},
+  2/Zn/{-1},3/Cu/{+1},4/Zn/{-1},5/Zn/{-1}} {
+   \node[draw,fill=white,rounded corners=1pt,minimum width=22pt,
+      minimum height=15pt] at (\position,0) {\species};
+   \node[below=10pt] at (\position,0) {$\spin$};
+ }
+\end{tikzpicture}
+\captionof{figure}{A six-site alloy configuration. The dashed bond closes
+the ring, and the spin variables below the sites encode the species.}
+\end{modelgraphic}

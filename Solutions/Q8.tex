@@ -1,0 +1,105 @@
+\question{8}{A flat-bottom trap and energy fluctuations}
+\begin{enumerate}
+  \item A classical particle of mass $m$ moves on a line in
+  \[
+   V(q)=\begin{cases}
+     \tfrac12m\omega^2(q+a)^2,&q\le-a,\\
+     0,&-a<q<a,\\
+     \tfrac12m\omega^2(q-a)^2,&q\ge a,
+   \end{cases}
+   \qquad a>0.
+  \]
+  Find its canonical mean energy and heat capacity at temperature $T$.
+  \item In a canonical system, if the mean energy is proportional to
+  $T^\nu$ and its standard deviation to $T^\alpha$, relate $\nu$ and $\alpha$.
+\end{enumerate}
+
+\solution
+\textbf{(a) Hamiltonian and partition function.}
+For $H=p^2/(2m)+V(q)$, the canonical integral separates into
+$Z=Z_p Z_q/\Gamma_0$, where $\Gamma_0$ is a temperature-independent
+phase-space cell. In the position integral set $u=-a-q$ in the
+left tail and $u=q-a$ in the right tail. The flat interval contributes
+its length $2a$, since its Boltzmann factor is one. The Gaussian
+integrals give
+\begin{align*}
+ Z_p
+ &=\int_{-\infty}^{\infty}e^{-\beta p^2/(2m)}\,dp
+   =\sqrt{\frac{2\pi m}{\beta}},\\
+ Z_q&=2a+2\int_0^\infty e^{-\beta m\omega^2 u^2/2}\,du
+     =2a+w,\qquad w=\sqrt{\frac{2\pi}{\beta m\omega^2}} .
+\end{align*}
+Define $p_{\mathrm{out}}=w/(2a+w)$, the equilibrium probability of lying
+in either harmonic tail. Since $\ln Z=\text{const}-\tfrac12\ln\beta+
+\ln(2a+w)$ and $\partial_\beta w=-w/(2\beta)$,
+\begin{align*}
+ \langle E\rangle&=-\partial_\beta\ln Z
+    =\frac{1}{2\beta}+\frac{w}{2\beta(2a+w)}
+    =\frac{k_BT}{2}(1+p_{\mathrm{out}}),\\
+ C&=\frac{d\langle E\rangle}{dT}
+   =\frac{k_B}{2}(1+p_{\mathrm{out}})
+    +\frac{k_B}{4}p_{\mathrm{out}}(1-p_{\mathrm{out}}).
+\end{align*}
+The term $1/(2\beta)$ in the mean energy is the kinetic contribution.
+The potential contribution is $p_{\mathrm{out}}/(2\beta)$, since it
+vanishes in the middle and has mean $1/(2\beta)$ within either Gaussian
+tail. For the temperature derivative, $w\propto\sqrt{T}$, so
+\[
+ T\frac{dp_{\mathrm{out}}}{dT}
+ =\frac{2a}{(2a+w)^2}\frac{w}{2}
+ =\frac12p_{\mathrm{out}}(1-p_{\mathrm{out}}).
+\]
+Equivalently, with $y=w/(2a)$, the heat capacity and its slope are
+\[
+ \frac{C}{k_B}=1-\frac{2+y}{4(1+y)^2},\qquad
+ \frac{d(C/k_B)}{dy}=\frac{3+y}{4(1+y)^3}>0 .
+\]
+Within the classical model $C$ therefore rises from $k_B/2$ as
+$y\to0$ to $k_B$ as $y\to\infty$.
+
+\begin{modelgraphic}
+\begin{tikzpicture}
+ \begin{axis}[report plot,xlabel={$q/a$},ylabel={$V/(m\omega^2a^2)$},
+  xmin=-2.65,xmax=2.65,ymin=0,ymax=1.28,xtick={-2,-1,0,1,2}]
+  \addplot[thick,domain=-2.55:-1] {(x+1)^2/2};
+  \addplot[thick,domain=-1:1] {0};
+  \addplot[thick,domain=1:2.55] {(x-1)^2/2};
+ \end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+ \begin{axis}[report plot,xlabel={$w/(2a)$},ylabel={$C/k_B$},
+  xmin=0,xmax=7,ymin=.46,ymax=1.06,ytick={.5,.75,1},domain=0:7]
+  \addplot[dashed] {1};
+  \addplot[thick] {(1+x/(1+x))/2 + x/(4*(1+x)^2)};
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{A flat region joined to two harmonic tails.
+As $w/(2a)$ grows with temperature, the heat capacity rises from
+$k_B/2$ toward the harmonic value $k_B$.}
+\end{modelgraphic}
+
+\textbf{(b) Canonical fluctuation relation.}
+For a temperature-independent Hamiltonian, differentiating the
+Boltzmann weight once brings down $-E$ and differentiating twice
+brings down $E^2$. Thus $Z'=-Z\langle E\rangle$ and
+$Z''=Z\langle E^2\rangle$, where the prime denotes a $\beta$ derivative.
+The logarithmic derivatives give
+\[
+ -\partial_\beta\langle E\rangle
+ =\partial_\beta^2\ln Z
+ =\frac{Z''}{Z}-\left(\frac{Z'}Z\right)^2
+ =\langle E^2\rangle-\langle E\rangle^2 .
+\]
+Since $d\beta/dT=-1/(k_BT^2)$,
+\keyargument{$\Var(E)=k_BT^2\,d\langle E\rangle/dT$} \cite{tong1}.
+For $\langle E\rangle=E_0+A T^\nu$ with $A\nu>0$ in the stated regime,
+$d\langle E\rangle/dT=A\nu T^{\nu-1}$. Substitution gives
+\[
+ \Var(E)=k_B A\nu T^{\nu+1},\qquad
+ \sigma_E=\sqrt{k_B A\nu}\,T^{(\nu+1)/2},\qquad
+ \alpha=\frac{\nu+1}{2}.
+\]
+If the mean energy is exactly constant over a temperature interval,
+the canonical variance vanishes there and there is no nonzero
+standard deviation from which to infer a power.

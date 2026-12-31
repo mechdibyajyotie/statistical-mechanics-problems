@@ -1,0 +1,54 @@
+\question{24}{Two species with nearest-neighbour interactions}
+Each site of a periodic chain can hold at most one A particle and one
+B particle, with respective occupations $n_i,m_i\in\{0,1\}$. For
+\[
+ H=-\sum_i\bigl[J_{AA}n_i n_{i+1}+J_{BB}m_i m_{i+1}
+       +\lambda n_i m_i n_{i+1}m_{i+1}\bigr],
+\]
+show $Z=\Tr(M^L)$ and write $M$ explicitly.
+
+\solution
+For states $a=(n,m)$ and $b=(n',m')$ set
+$M_{ab}=\exp[\beta(J_{AA}nn'+J_{BB}mm'+\lambda nmn'm')]$.
+If either state is empty, all three products vanish. The pair
+$(1,0),(1,1)$ contributes only $J_{AA}$, and the pair
+$(0,1),(1,1)$ only $J_{BB}$. For $(1,1),(1,1)$ all three terms
+contribute.
+In the order $(0,0),(1,0),(0,1),(1,1)$ and with
+$A=e^{\beta J_{AA}}$, $B=e^{\beta J_{BB}}$, $W=e^{\beta\lambda}$,
+\[
+ M=\begin{pmatrix}
+  1&1&1&1\\
+  1&A&1&A\\
+  1&1&B&B\\
+  1&A&B&ABW
+ \end{pmatrix}.
+\]
+\keyargument{The product of bond weights is $e^{-\beta H}$.}
+For a fixed initial state $a_1$, summing this product over the other
+sites gives $(M^L)_{a_1a_1}$. Summing $a_1$ gives $Z=\Tr(M^L)$.
+As a check, when $\lambda=0$ each element factors as
+$\exp(\beta J_{AA}nn')\exp(\beta J_{BB}mm')$. The sum over the
+entire A pattern then separates from the sum over the B pattern.
+Each is a periodic two-state trace with bond matrix
+$\begin{psmallmatrix}1&1\\1&A\end{psmallmatrix}$ or
+$\begin{psmallmatrix}1&1\\1&B\end{psmallmatrix}$, respectively,
+so the total partition function is the product of those two traces.
+
+\begin{modelgraphic}
+\begin{tikzpicture}[model diagram]
+ \foreach \x/\index in {0/i,3/{i+1}} {
+   \draw[rounded corners=2pt] (\x-.45,-.66) rectangle (\x+.45,.66);
+   \node[above=3pt] at (\x,.66) {Site $\index$};
+   \node[model filled,minimum size=10pt] at (\x,.32) {};
+   \node[model site,fill=black!22,minimum size=10pt] at (\x,-.32) {};
+ }
+ \draw[model bond,argumentblue] (.45,.32) -- node[above] {$J_{AA}$} (2.55,.32);
+ \draw[model bond] (.45,-.32) -- node[below] {$J_{BB}$} (2.55,-.32);
+ \node[left=15pt] at (0,.32) {A};
+ \node[left=15pt] at (0,-.32) {B};
+ \node[below=4pt] at (1.5,-.66) {$\lambda$ contributes when all four slots are occupied};
+\end{tikzpicture}
+\captionof{figure}{Both neighbouring sites are doubly occupied in this
+example. Their bond energy is $-J_{AA}-J_{BB}-\lambda$.}
+\end{modelgraphic}
