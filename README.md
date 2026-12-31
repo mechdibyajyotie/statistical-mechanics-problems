@@ -1,6 +1,8 @@
 # Statistical Mechanics: Questions and Solutions
 
-Twenty-five worked problems from the Statistical Mechanics course at IISER Kolkata, taught by Prof. Pradeep Kumar Mohanty. Solutions prepared by Dibyajyoti Mech.
+Twenty-five worked statistical mechanics problems with detailed solutions and notes on the transfer matrix method for one-dimensional lattice and spin models. The material covers equilibrium statistical physics, partition functions, the thermodynamic limit, spin correlations, canonical and grand canonical ensembles, and phase transitions in the Ising, Blume–Capel and classical XY models.
+
+Prepared by Dibyajyoti Mech for the Statistical Mechanics course at IISER Kolkata, taught by Prof. Pradeep Kumar Mohanty.
 
 [Read the complete notes (PDF)](main.pdf) · [LaTeX source](main.tex) · [Individual solutions](Solutions/)
 
